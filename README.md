@@ -1,11 +1,12 @@
 # Pixelkraft
 
-Trainings-App im Retro-Look für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein Kater zeigt jede Übung vor, die trainierten Muskeln leuchten.
+Trainings-App für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein Kater zeigt jede Übung vor, die trainierten Muskeln leuchten.
 
 App öffnen: https://wilhelmsali-creator.github.io/pixelkraft/
 
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 
+- Helles und dunkles Design mit Farben aus dem Kater, umschaltbar unter Profil
 - Ein fester Wochenplan für Muskelaufbau: vier Krafttage, passendes Kardio dazu
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
 - Bewertung je Muskelgruppe aus Umfang, Kontinuität und Leistung
@@ -17,4 +18,4 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
 - Daten liegen nur auf dem Gerät; unter Profil › Daten auf Wunsch als Datei in einem Ordner deiner Wahl
 
-Schriften: Press Start 2P und VT323 (SIL Open Font License 1.1)
+Schrift: Gabarito (SIL Open Font License 1.1), Symbole: eigener Satz
