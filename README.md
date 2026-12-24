@@ -1,8 +1,8 @@
-# Pixelkraft
+# Fitness
 
 Trainings-App für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein Kater zeigt jede Übung vor, die trainierten Muskeln leuchten.
 
-App öffnen: https://wilhelmsali-creator.github.io/pixelkraft/
+App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 

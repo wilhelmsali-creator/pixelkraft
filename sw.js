@@ -1,4 +1,4 @@
-const C='pixelkraft-v14',SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sc-kraft.png','./sc-kardio.png','./sc-fokus.png'];
+const C='pixelkraft-v15',SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sc-kraft.png','./sc-kardio.png','./sc-fokus.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pixelkraft-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Seite: neueste Fassung aus dem Netz, nach 2,5 s oder ohne Netz sofort aus dem Speicher
