@@ -1,13 +1,14 @@
 # Fitness
 
-Trainings-App für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein Kater zeigt jede Übung vor, die trainierten Muskeln leuchten.
+Trainings-App für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
 
 App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 
-- Helles und dunkles Design mit Farben aus dem Kater, umschaltbar unter Profil
-- Schwerpunkte je Muskelgruppe (Erhalten, Aufbauen, Schwerpunkt) und Trainingstage wählbar, die App stellt daraus vier Einheiten zusammen
+- Design in Schwarz und Gelb
+- Schwerpunkte je Muskelgruppe (Erhalten, Aufbauen, Schwerpunkt) und Trainingstage wählbar, die App stellt daraus vier Einheiten zusammen; beim Schwerpunkt Oberkörper als Push/Pull mit einer Beinübung je Trainingstag
+- Mobility mit wählbaren Schwerpunkten (Hüfte, Schultern & Brust, Rücken, Beine, Nacken & Arme) und 23 einzeln einsehbaren Übungen
 - Verpasste Trainings bleiben offen, bis sie erledigt sind; der Plan rückt nach, auch nach längeren Pausen
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
 - Bewertung je Muskelgruppe aus Umfang, Kontinuität und Leistung
