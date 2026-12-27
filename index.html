@@ -1636,7 +1636,7 @@ async function importFiles(files,quiet){const acc={},acts=[],rel=/(sleep|resting
    else if(/\.json$/.test(nm))importJSON(JSON.parse(text),name,acc);else{const rows=csvRows(text),b=acts.length;if(!rel.test(nm))parseActCSV(rows,'csv',acts);if(acts.length===b)importRows(rows,name,acc)}seen++}catch(e){bad++}};
  for(const f of files){
   if(/\.zip$/i.test(f.name)){let z;try{z=await unzip(f)}catch(e){bad++;continue}
-   const h=z.find(e=>/health.?connect.*\.db$/i.test(e.name));if(h){say('Lese Health Connect …');try{await hcDB(await h.buf(),hc,since);seen++}catch(e){bad++}continue}
+   const h=z.find(e=>/health.?connect.*\.db$/i.test(e.name));if(h){say('Lese Health Connect …');try{await hcDB(await h.blob(),hc,since);seen++}catch(e){bad++}continue}
    const ents=z.filter(e=>{const b=e.name.split('/').pop();return/\.(csv|json|tcx|gpx)$/i.test(b)&&(rel.test(b)||ACTRE.test(b))});
    for(let i=0;i<ents.length;i++){if(i%8===0)say('Lese Datei '+(i+1)+' von '+ents.length+' …');try{proc(ents[i].name.split('/').pop(),await ents[i].text())}catch(e){bad++}}}
   else if(/\.ndjson$/i.test(f.name)){say('Lese Health Connect …');try{await hcND(await f.text(),ids,since);seen++}catch(e){bad++}}
@@ -1666,23 +1666,28 @@ async function unzip(f){const n=f.size,tl=Math.min(n,66000),t=new DataView(await
  for(let i=0;i<cnt&&q+46<=c.byteLength;i++){if(c.getUint32(q,true)!==0x02014b50)break;const m=c.getUint16(q+10,true),nl=c.getUint16(q+28,true),xl=c.getUint16(q+30,true),kl=c.getUint16(q+32,true);let z=c.getUint32(q+20,true),u=c.getUint32(q+24,true),o=c.getUint32(q+42,true);const name=td.decode(new Uint8Array(c.buffer,q+46,nl));
   for(let x=q+46+nl,xe=x+xl;x+4<=xe;){const id=c.getUint16(x,true),l=c.getUint16(x+2,true);if(id===1){let y=x+4;if(u===0xffffffff){u=b8(c,y);y+=8}if(z===0xffffffff){z=b8(c,y);y+=8}if(o===0xffffffff)o=b8(c,y)}x+=4+l}
   q+=46+nl+xl+kl;if(name.endsWith('/'))continue;
-  const buf=async()=>{const h=new DataView(await f.slice(o,o+30).arrayBuffer()),s=o+30+h.getUint16(26,true)+h.getUint16(28,true),d=f.slice(s,s+z);if(m===0)return d.arrayBuffer();if(m!==8)throw new Error('zip');return new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()};
-  out.push({name,size:u,buf,text:async()=>new TextDecoder().decode(await buf())})}
+  const res=async()=>{const h=new DataView(await f.slice(o,o+30).arrayBuffer()),s=o+30+h.getUint16(26,true)+h.getUint16(28,true),d=f.slice(s,s+z);if(m===0)return new Response(d);if(m!==8)throw new Error('zip');return new Response(d.stream().pipeThrough(new DecompressionStream('deflate-raw')))},buf=async()=>(await res()).arrayBuffer(),blob=async()=>(await res()).blob();
+  out.push({name,size:u,buf,blob,text:async()=>new TextDecoder().decode(await buf())})}
  return out}
 
 /* ================= SQLite lesen: nur Tabellen durchlaufen, mehr braucht der Export nicht ================= */
 const breathe=()=>new Promise(r=>setTimeout(r,0));
-function sqOpen(buf){const u=new Uint8Array(buf),d=new DataView(buf);if(String.fromCharCode(...u.subarray(0,15))!=='SQLite format 3')throw new Error('db');
- let ps=d.getUint16(16);if(ps===1)ps=65536;const us=ps-u[20],enc=d.getUint32(56),tdc=new TextDecoder(enc===2?'utf-16le':enc===3?'utf-16be':'utf-8');let P=0;
- const vi=()=>{let v=0;for(let i=0;i<8;i++){const b=u[P++];v=v*128+(b&127);if(b<128)return v}return v*256+u[P++]};
+/* Gelesen wird in Fenstern zu 2 MB, höchstens 32 davon bleiben im Speicher */
+async function sqOpen(src){const B=src instanceof Blob?src:new Blob([src]),W=2097152,C=new Map(),n0=B.size,load=async i=>{const u=new Uint8Array(await B.slice(i*W,(i+1)*W).arrayBuffer()),w={u,d:new DataView(u.buffer)};if(C.size>=32)C.delete(C.keys().next().value);C.set(i,w);return w},win=i=>{const w=C.get(i);if(!w)throw{miss:i};C.delete(i);C.set(i,w);return w};
+ const w0=await load(0);if(String.fromCharCode(...w0.u.subarray(0,15))!=='SQLite format 3')throw new Error('db');
+ let ps=w0.d.getUint16(16);if(ps===1)ps=65536;const us=ps-w0.u[20],enc=w0.d.getUint32(56),tdc=new TextDecoder(enc===2?'utf-16le':enc===3?'utf-16be':'utf-8'),np=Math.floor(n0/ps);let P=0;
+ const at=pg=>{const s=(pg-1)*ps,i=Math.floor(s/W),w=win(i);return{u:w.u,d:w.d,s:s-i*W}};
+ const vi=u=>{let v=0;for(let i=0;i<8;i++){const b=u[P++];v=v*128+(b&127);if(b<128)return v}return v*256+u[P++]};
  const int=(a,o,n)=>{let v=a[o]&128?a[o]-256:a[o];for(let i=1;i<n;i++)v=v*256+a[o+i];return v},IL=[0,1,2,3,4,6,8,8,0,0];
- function rec(o,len,want,rid){const X=us-35;let a=u,h=o;if(len>X){const M=((us-12)*32/255|0)-23,K=M+(len-M)%(us-4),L=K<=X?K:M;a=new Uint8Array(len);a.set(u.subarray(o,o+L));let w=L,pg=d.getUint32(o+L);while(pg&&w<len){const s=(pg-1)*ps,n=Math.min(us-4,len-w);a.set(u.subarray(s+4,s+4+n),w);w+=n;pg=d.getUint32(s)}h=0}
+ function rec(u,d,o,len,want,rid){const X=us-35;let a=u,h=o;if(len>X){const M=((us-12)*32/255|0)-23,K=M+(len-M)%(us-4),L=K<=X?K:M;a=new Uint8Array(len);a.set(u.subarray(o,o+L));let w=L,pg=d.getUint32(o+L);while(pg&&w<len){const g=at(pg),n=Math.min(us-4,len-w);a.set(g.u.subarray(g.s+4,g.s+4+n),w);w+=n;pg=g.d.getUint32(g.s)}h=0}
   let q=h;const v1=()=>{let v=0;for(let i=0;i<9;i++){const b=a[q++];if(i===8)return v*256+b;v=v*128+(b&127);if(b<128)return v}return v},he=h+v1(),out=new Array(want.length).fill(null);let bo=he,ci=0;
   while(q<he){const t=v1(),l=t<12?IL[t]:(t-(t&1?13:12))/2,wi=want.indexOf(ci);if(wi>=0)out[wi]=t===0?null:t===8?0:t===9?1:t===7?new DataView(a.buffer,a.byteOffset+bo,8).getFloat64(0):t<7?int(a,bo,l):t&1?tdc.decode(a.subarray(bo,bo+l)):a.slice(bo,bo+l);bo+=l;ci++}
   out.rid=rid;return out}
- async function scan(root,want,cb){const st=[root];let t0=performance.now(),n=0;while(st.length){const pg=st.pop();if(!(pg>0)||pg*ps>u.length||n++>4e6)continue;const s=(pg-1)*ps,h=s+(pg===1?100:0),ty=u[h],nc=d.getUint16(h+3);
-   if(ty===5){const k=[];for(let i=0;i<nc;i++)k.push(d.getUint32(s+d.getUint16(h+12+i*2)));k.push(d.getUint32(h+8));for(let i=k.length-1;i>=0;i--)st.push(k[i])}
-   else if(ty===13)for(let i=0;i<nc;i++){P=s+d.getUint16(h+8+i*2);const len=vi(),rid=vi();cb(rec(P,len,want,rid))}
+ /* Fehlt ein Fenster, wird es nachgeladen und die Seite noch einmal gelesen */
+ async function scan(root,want,cb){const st=[root];let t0=performance.now(),n=0;while(st.length){const pg=st.pop();if(!(pg>0)||pg>np||n++>4e6)continue;
+   for(let v=0;;v++)try{const{u,d,s}=at(pg),h=s+(pg===1?100:0),ty=u[h],nc=d.getUint16(h+3);
+    if(ty===5){const k=[];for(let i=0;i<nc;i++)k.push(d.getUint32(s+d.getUint16(h+12+i*2)));k.push(d.getUint32(h+8));for(let i=k.length-1;i>=0;i--)st.push(k[i])}
+    else if(ty===13){const R=[];for(let i=0;i<nc;i++){P=s+d.getUint16(h+8+i*2);const len=vi(u),rid=vi(u);R.push(rec(u,d,P,len,want,rid))}R.forEach(cb)}break}catch(e){if(!e||e.miss==null||v>200)throw e;await load(e.miss)}
    if(performance.now()-t0>12){await breathe();t0=performance.now()}}}
  const T={};return{T,async init(){const L=[];await scan(1,[0,1,3,4],r=>{if(r[0]==='table'&&r[2])L.push(r)});L.forEach(([,name,root,sql])=>{sql=String(sql||'');const a=sql.indexOf('('),b=sql.lastIndexOf(')');let dp=0,c='',cols=[];for(const ch of sql.slice(a+1,b)){if(ch==='(')dp++;if(ch===')')dp--;if(ch===','&&!dp){cols.push(c);c=''}else c+=ch}cols.push(c);
     cols=cols.map(x=>x.trim()).filter(x=>x&&!/^(foreign|primary|unique|check|constraint)\b/i.test(x));T[name]={root,cols:cols.map(x=>x.split(/\s+/)[0].replace(/["'`\[\]]/g,'')),pk:cols.findIndex(x=>/\binteger\s+primary\s+key/i.test(x))}});return this},
@@ -1696,7 +1701,7 @@ const hcNew=()=>({sl:[],pt:[],st:[],hr:{},ex:[],di:[],hm:[],kc:[],kt:[],n:0});
 /* Ortszeit-Tag aus Zeitpunkt und Zeitzonen-Versatz in Sekunden */
 const hcDay=(t,z)=>z==null||!isFinite(z)?dk(t):new Date(t+z*1000).toISOString().slice(0,10),hcClk=(t,z)=>{const d=new Date(t+(z==null||!isFinite(z)?-new Date(t).getTimezoneOffset()*60:z)*1000);return d.getUTCHours()+d.getUTCMinutes()/60};
 const hcHR=(R,src,t,b)=>{if(!(b>25&&b<240))return;const o=R.hr[src]||(R.hr[src]={t:[],b:[]});o.t.push(t);o.b.push(b)};
-async function hcDB(buf,R,since){const D=await sqOpen(buf).init();if(!Object.keys(D.T).some(n=>/_record_table$/.test(n)))throw new Error('db');const app={};await D.rows('application_info_table',['row_id','package_name'],r=>{app[r[0]]=r[1]});const A=x=>app[x]||String(x),ok=t=>t>=since;R.n++;
+async function hcDB(buf,R,since){const D=await(await sqOpen(buf)).init();if(!Object.keys(D.T).some(n=>/_record_table$/.test(n)))throw new Error('db');const app={};await D.rows('application_info_table',['row_id','package_name'],r=>{app[r[0]]=r[1]});const A=x=>app[x]||String(x),ok=t=>t>=since;R.n++;
  const sl={};await D.rows('sleep_session_record_table',['row_id','app_info_id?','start_time','end_time','start_zone_offset?','end_zone_offset?'],r=>{if(ok(r[3]))R.sl.push(sl[r[0]]={src:A(r[1]),a:r[2],b:r[3],za:r[4],zb:r[5],st:[]})});
  await D.rows('sleep_stages_table',['parent_key','stage_start_time','stage_end_time','stage_type'],r=>{const s=sl[r[0]];if(s)s.st.push([r[1],r[2],{1:'a',3:'a',7:'a',2:'s',4:'l',5:'d',6:'r'}[r[3]]||'a'])});
  for(const[t,c,k,f]of[['resting_heart_rate_record_table','beats_per_minute','rhr',1],['heart_rate_variability_rmssd_record_table','heart_rate_variability_millis','hrv',1],['weight_record_table','weight','kg',.001],['vo2_max_record_table','vo2_milliliters_per_minute_kilogram','vo2',1]])await D.rows(t,['time','zone_offset?',c,'app_info_id?'],r=>{if(ok(r[0])&&r[2]>0)R.pt.push([k,r[0],r[1],r[2]*f,A(r[3])])});
@@ -2164,8 +2169,8 @@ function renderEat(){const td=dk(Date.now()),t=protT(),g=eatG(td),D=[...Array(7)
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-eat],[data-eatu]');if(!b)return;const k=dk(Date.now()),l=S.eat[k]||(S.eat[k]=[]),t=protT(),a=eatG(k);if(b.dataset.eat)l.push(+b.dataset.eat);else l.pop();if(!l.length)delete S.eat[k];save();renderEat();if(a<t&&eatG(k)>=t){SFX.item();snack('Eiweißziel erreicht')}else SFX.click()});
 
 /* ================= Google Drive über ein eigenes Skript: einmal einrichten, danach keine Freigabe mehr ================= */
-const GD=Object.assign({u:'',k:'',on:0,id:'',sig:'',ht:0,bt:0,rt:0,dirty:1,si:''},LS.get('pk_drive')||{});GD.busy=false;GD.err='';GD.tm=null;GD.note='';
-const gdCan=()=>!window.claude,gdOk=()=>gdCan()&&!!(GD.on&&GD.u&&GD.k),gdKeep=()=>LS.set('pk_drive',{u:GD.u,k:GD.k,on:GD.on,id:GD.id,sig:GD.sig,ht:GD.ht,bt:GD.bt,rt:GD.rt,dirty:GD.dirty,si:GD.si});
+const GD=Object.assign({u:'',k:'',on:0,id:'',sig:'',ht:0,bt:0,rt:0,dirty:1,si:'',v:0,hs:0},LS.get('pk_drive')||{});GD.busy=false;GD.err='';GD.tm=null;GD.note='';
+const gdCan=()=>!window.claude,gdOk=()=>gdCan()&&!!(GD.on&&GD.u&&GD.k),gdKeep=()=>LS.set('pk_drive',{u:GD.u,k:GD.k,on:GD.on,id:GD.id,sig:GD.sig,ht:GD.ht,bt:GD.bt,rt:GD.rt,dirty:GD.dirty,si:GD.si,v:GD.v,hs:GD.hs});
 const gdRnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function gdKey(){if(!GD.k){GD.k=gdRnd(20);gdKeep()}if(!GD.id){GD.id=gdRnd(6);gdKeep()}return GD.k}
 /* Dieses Skript läuft im eigenen Google-Konto. Es gibt nur den Export und die eigene Sicherung heraus, und nur mit dem Schlüssel */
@@ -2175,11 +2180,13 @@ const SCHLUESSEL = '${gdKey()}';
 const SICHERUNG = 'Health-App-Sicherung.json';
 const TEIL = 4000000;
 
-// Einmal oben auf "Ausführen" tippen: Google fragt nach dem Zugriff auf dein Drive.
+// Oben "start" wählen und auf "Ausführen" tippen: Google fragt nach dem Zugriff auf dein Drive.
 function start() {
   const h = exportDatei();
   sicherung();
-  Logger.log(h ? 'Bereit. Export gefunden: ' + h.getName() : 'Bereit. Noch kein Export von Health Connect in Drive.');
+  if (!h) return Logger.log('Bereit. Noch kein Export von Health Connect in Drive.');
+  stueck(h, 0, 1000);
+  Logger.log('Bereit. Export mit ' + Math.round(h.getSize() / 1e6) + ' MB gefunden, das Herunterladen klappt.');
 }
 
 function doGet(e) {
@@ -2210,13 +2217,27 @@ function arbeite(p) {
     const h = exportDatei();
     if (p.t === 'teil') {
       if (!h) return { err: 'leer' };
-      const b = h.getBlob().getBytes(), o = Number(p.o) || 0;
-      return { m: h.getLastUpdated().getTime(), n: b.length, d: Utilities.base64Encode(b.slice(o, o + TEIL)) };
+      return { m: h.getLastUpdated().getTime(), n: h.getSize(), d: stueck(h, Number(p.o) || 0, Number(p.l) || TEIL) };
     }
-    return { v: 2, h: info(h), s: info(sicherung()) };
+    return { v: 3, h: info(h), s: info(sicherung()) };
   } catch (x) {
     return { err: 'skript', d: String((x && x.message) || x) };
   }
+}
+
+// Holt nur das gewünschte Stück der Datei, so gibt es keine Größengrenze
+function stueck(h, von, laenge) {
+  const bis = Math.min(h.getSize(), von + laenge) - 1, id = h.getId(), meldung = [];
+  const kopf = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + von + '-' + bis };
+  for (const url of ['https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', 'https://drive.google.com/uc?export=download&id=' + id]) {
+    try {
+      const a = UrlFetchApp.fetch(url, { headers: kopf, muteHttpExceptions: true }), b = a.getContent();
+      if (a.getResponseCode() < 300 && b.length === bis - von + 1) return Utilities.base64Encode(b);
+      meldung.push(a.getResponseCode() + ' ' + (b.length < 5000 ? a.getContentText() : b.length + ' Byte'));
+    } catch (x) { meldung.push(String((x && x.message) || x)); }
+  }
+  if (h.getSize() < 15000000) return Utilities.base64Encode(h.getBlob().getBytes().slice(von, bis + 1));
+  throw new Error(meldung.join(' | ').replace(/\\s+/g, ' ').slice(0, 600));
 }
 
 function exportDatei() {
@@ -2257,41 +2278,51 @@ const gdErr=(m,d)=>Object.assign(new Error(m),{d:d||''}),gdFetch=async(u,o)=>{co
 /* Zuerst als POST; bleibt die Antwort aus, derselbe Auftrag als GET (außer beim Sichern) */
 async function gdAsk(o){const p=Object.assign({k:GD.k},o);let j=null;try{j=await(await gdFetch(GD.u,{method:'POST',body:JSON.stringify(p)})).json()}catch(e){if(navigator.onLine===false)throw gdErr('off');if(o.t==='sichern')throw gdErr('net');try{j=JSON.parse(await(await gdFetch(GD.u+'?'+new URLSearchParams(p))).text())}catch(e2){throw gdErr('net')}}
  if(!j||typeof j!=='object')throw gdErr('net');if(j.err)throw gdErr(j.err,j.d);return j}
-const GDE={off:'Gerade offline. Beim nächsten Start geht es weiter.',net:'Das Skript antwortet nicht.',key:'Der Schlüssel passt nicht.',leer:'In Google Drive liegt noch kein Export.',skript:'Das Skript kommt nicht an dein Drive.',weg:'Google Drive war gerade nicht erreichbar. Beim nächsten Start geht es weiter.',merk:'Die Verbindung ließ sich nicht prüfen.'};
+const GDE={off:'Gerade offline. Beim nächsten Start geht es weiter.',net:'Das Skript antwortet nicht.',key:'Der Schlüssel passt nicht.',leer:'In Google Drive liegt noch kein Export.',skript:'Das Skript kommt nicht an dein Drive.',weg:'Google Drive war gerade nicht erreichbar. Beim nächsten Start geht es weiter.',neu:'Health Connect schreibt gerade einen neuen Export. Versuche es in ein paar Minuten noch einmal.',lesen:'Der Export ist geladen, enthält aber keine lesbaren Daten.',merk:'Die Verbindung ließ sich nicht prüfen.'};
 /* Prüfung Schritt für Schritt: Antwortet das Skript, passt der Schlüssel, darf es an Drive, liegt ein Export da? */
 const GDV='Danach am Computer: „Bereitstellen“, „Bereitstellungen verwalten“, Stift, Version „Neue Version“, „Bereitstellen“. Die Adresse bleibt gleich.';
 async function gdTest(){const R=[],st=(ok,t,d,x)=>R.push({ok,t,d,x});let e;
- try{const o=await gdAsk({t:'info'});st(1,'Skript antwortet');st(1,'Schlüssel passt');st(1,'Zugriff auf Drive');st(o.h?1:2,o.h?'Export gefunden, vom '+tsTxt(o.h.m)+' Uhr':'Noch kein Export in Drive',o.h?'':'Health Connect legt „Health Connect.zip“ erst beim nächsten geplanten Export ab. Die App holt die Datei dann von selbst.');return{ok:true,o,R}}catch(x){e=x}
+ try{const o=await gdAsk({t:'info'});st(1,'Skript antwortet');st(1,'Schlüssel passt');st(1,'Zugriff auf Drive');st(o.h?1:2,o.h?'Export gefunden, '+gdMB(o.h.s)+' vom '+tsTxt(o.h.m)+' Uhr':'Noch kein Export in Drive',o.h?'':'Health Connect legt „Health Connect.zip“ erst beim nächsten geplanten Export ab. Die App holt die Datei dann von selbst.');
+  let ok=true;if(o.h&&(o.v|0)<3){if(o.h.s>8e6||GD.alt){ok=false;st(0,'Skript ist noch die alte Fassung','Sie schafft nur kleine Exporte. Ersetze das Skript und wähle beim Bereitstellen „Neue Version“, sonst läuft die alte weiter.')}}
+  else if(o.h)try{await gdBytes((await gdAsk({t:'teil',o:0,l:2000})).d);st(1,'Herunterladen klappt')}catch(x){ok=false;const h=gdHint(x.d||'');st(0,'Herunterladen klappt nicht',(h?h+' '+GDV+' ':'')+(x.d?'Google meldet: '+x.d.slice(0,220):'Das Skript hat nicht geantwortet, versuche es noch einmal.'))}
+  return{ok,con:true,o,R}}catch(x){e=x}
  if(e.message==='off')st(0,'Kein Internet','Verbinde das Gerät und versuche es noch einmal.');
  else if(e.message==='key'){st(1,'Skript antwortet');st(0,'Schlüssel passt nicht','Das Skript wurde auf einem anderen Gerät kopiert. Kopiere daraus die Zeile mit SCHLUESSEL und füge sie hier ein.','key')}
- else if(e.message==='skript'){st(1,'Skript antwortet');st(1,'Schlüssel passt');st(0,'Kein Zugriff auf Drive','Am Computer im Skript oben „start“ wählen, „Ausführen“ tippen und den Zugriff erlauben. Google meldet: '+e.d)}
+ else if(e.message==='skript'){st(1,'Skript antwortet');st(1,'Schlüssel passt');st(0,'Kein Zugriff auf Drive',(gdHint(e.d)||'Am Computer im Skript oben „start“ wählen, „Ausführen“ tippen und den Zugriff erlauben.')+' Google meldet: '+e.d.slice(0,220))}
  else{let t=null;try{t=await(await gdFetch(GD.u)).text()}catch(x){}
   if(t!=null&&/^\s*Health/.test(t)){st(1,'Skript antwortet');st(0,'Skript bricht ab','Meist fehlt der Zugriff auf dein Drive. Ersetze das Skript durch das neue von hier, tippe oben auf „Ausführen“ und erlaube den Zugriff. '+GDV)}
   else if(t!=null)st(0,'Falsches Skript','Unter dieser Adresse antwortet etwas anderes. Ersetze das Skript durch das von hier. '+GDV);
   else{let net=true;try{await gdFetch(GD.u,{mode:'no-cors'})}catch(x){net=false}
    if(net)st(0,'Google zeigt statt des Skripts eine andere Seite','Öffne die Adresse und vergleiche:','open');else st(0,'script.google.com nicht erreichbar','Prüfe Werbeblocker, VPN oder das WLAN und versuche es noch einmal.')}}
  return{ok:false,e,R}}
-const gdChk=R=>'<div class="gdc">'+R.map(x=>'<div class="s'+x.ok+'"><i>'+(x.ok===1?'✓':x.ok===2?'–':'✕')+'</i><span><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(x.x==='open'?'<small>Eine Anmeldung: Zugriff steht auf „Jeder mit Google-Konto“. Nötig ist „Jeder“.</small><small>„Skriptfunktion nicht gefunden“: Das Skript war beim Bereitstellen noch nicht gespeichert. '+GDV+'</small><small>„Health ist bereit.“: Alles gut, noch einmal auf „Verbinden“ tippen.</small><a class="btnl" href="'+esc(GD.nu||GD.u)+'" target="_blank" rel="noopener">Adresse öffnen</a>':'')+(x.x==='key'?'<span class="row gdi"><input id="gdk" autocomplete="off" placeholder="const SCHLUESSEL = …" aria-label="Schlüssel aus dem Skript"><button class="pri" data-gdv>Prüfen</button></span>':'')+'</span></div>').join('')+'</div>';
-/* Der Export kommt in Stücken zu 4 MB */
-async function gdFile(h){let o=0,n=1,P=[];while(o<n){const r=await gdAsk({t:'teil',o});if(r.m!==h.m&&o){o=0;P=[];h.m=r.m;continue}h.m=r.m;n=r.n;const b=atob(r.d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);if(!u.length)break;P.push(u);o+=u.length;GD.note=n>42e5?'Lade Export, '+Math.round(100*o/n)+' %':'Lade Export …';gdUI();await breathe()}return new File(P,'Health Connect.zip')}
+const gdChk=R=>'<div class="gdc">'+R.map(x=>'<div class="s'+x.ok+'"><i>'+(x.ok===1?'✓':x.ok===2?'–':'✕')+'</i><span><b>'+esc(x.t)+'</b>'+(x.d?'<small>'+esc(x.d)+'</small>':'')+(x.x==='open'?'<small>Eine Anmeldung: Zugriff steht auf „Jeder mit Google-Konto“. Nötig ist „Jeder“.</small><small>„Skriptfunktion nicht gefunden“: Das Skript war beim Bereitstellen noch nicht gespeichert. '+GDV+'</small><small>„Autorisierung erforderlich“: Im Skript oben „start“ wählen, „Ausführen“ tippen und den Zugriff erlauben.</small><small>„Health ist bereit.“: Alles gut, noch einmal auf „Verbinden“ tippen.</small><a class="btnl" href="'+esc(GD.nu||GD.u)+'" target="_blank" rel="noopener">Adresse öffnen</a>':'')+(x.x==='key'?'<span class="row gdi"><input id="gdk" autocomplete="off" placeholder="const SCHLUESSEL = …" aria-label="Schlüssel aus dem Skript"><button class="pri" data-gdv>Prüfen</button></span>':'')+'</span></div>').join('')+'</div>';
+/* Der Export kommt in Stücken zu 4 MB, drei gleichzeitig; ein fehlendes Stück wird bis zu dreimal geholt */
+const gdMB=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':Math.round(n/1e6)+' MB',gdBytes=async t=>{try{return new Uint8Array(await(await fetch('data:application/octet-stream;base64,'+t)).arrayBuffer())}catch(e){const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
+async function gdFile(h){const n=h.s,L=4e6,N=Math.ceil(n/L),P=Array(N);let next=0,done=0,bad=null;const one=async j=>{for(let v=0;;v++)try{const r=await gdAsk({t:'teil',o:j*L,l:L}),u=await gdBytes(r.d);if(r.m!==h.m)throw gdErr('neu');if(u.length!==Math.min(L,n-j*L))throw gdErr('net');return u}catch(e){if(v>=2||bad||/^(key|skript|neu)$/.test(e.message))throw e;await new Promise(q=>setTimeout(q,900*(v+1)))}};
+ GD.note='Lade Export, '+gdMB(n)+' …';gdUI();await Promise.all([0,1,2].slice(0,N).map(async()=>{while(next<N&&!bad){const j=next++;try{P[j]=await one(j)}catch(e){bad=bad||e;break}done++;if(N>1){GD.note='Lade Export, '+Math.round(100*done/N)+' % von '+gdMB(n);gdUI()}}}));if(bad)throw bad;return new File(P,'Health Connect.zip')}
+const gdHint=d=>/not been used|accessNotConfigured|SERVICE_DISABLED|is disabled/i.test(d)?'Im Skript links bei „Dienste“ auf + tippen und „Drive API“ hinzufügen.':/permission|berechtig|autoris|authoriz|insufficient/i.test(d)?'Im Skript oben „start“ wählen, „Ausführen“ tippen und den Zugriff erlauben.':'';
+/* Export holen und einlesen; große Dateien von selbst nur im WLAN */
+async function gdExport(h,man){const sg=h.i+'/'+h.m+'/'+h.s;GD.ht=h.m;GD.hs=h.s;GD.wait=0;if(sg===GD.sig&&man!==2){if(man)snack('Alles aktuell');return}
+ if(!man&&h.s>25e6&&navigator.connection&&navigator.connection.type==='cellular'){GD.wait=1;return}if(GD.v<3&&h.s>8e6)throw gdErr('alt');
+ let f;try{f=await gdFile(h)}catch(e){if(e.message==='off'||e.message==='key')throw e;throw gdErr(GD.v<3?'alt':e.message==='neu'?'neu':'laden',e.d)}
+ GD.note='Lese Export …';gdUI();const t0=Date.now();await importFiles([f],!!GD.sig&&man!==2);if(S.hcT<t0)throw gdErr('lesen');GD.sig=sg;if(man)snack('Werte aktualisiert')}
 async function gdSync(man){if(!gdOk()||GD.busy)return false;GD.busy=true;GD.note='Verbinde …';gdUI();let ok=false;
- try{const o=await gdAsk({t:'info'});GD.rt=Date.now();GD.err='';
+ try{const o=await gdAsk({t:'info'}).catch(async e=>{if(e.message!=='net')throw e;await new Promise(q=>setTimeout(q,2500));return gdAsk({t:'info'})});GD.rt=Date.now();GD.err='';
   /* Sicherung eines anderen Geräts zuerst übernehmen */
   if(o.s)GD.si=o.s.i;if(o.s&&o.s.m>GD.bt+9e4&&(!S.cur||$('#sess').hidden)){const b=await gdAsk({t:'lesen',i:o.s.i});let x=null;try{x=JSON.parse(b.d)}catch(e){}if(x&&x.S&&Array.isArray(x.F)&&x.dev!==GD.id)mergeAll(x);GD.bt=o.s.m}
-  if(o.h){const sg=o.h.i+'/'+o.h.m+'/'+o.h.s;if(sg!==GD.sig||man===2){const f=await gdFile(o.h);GD.note='Lese Export …';gdUI();await importFiles([f],!!GD.sig&&man!==2);GD.sig=o.h.i+'/'+o.h.m+'/'+o.h.s;if(man)snack('Werte aktualisiert')}else if(man)snack('Alles aktuell');GD.ht=o.h.m}
-  else GD.ht=0;
-  gdKeep();try{await gdSave()}catch(e){gdSoon()}ok=true}catch(e){GD.err=e&&e.message==='net'&&GD.bt?GDE.weg:GDE[e&&e.message]||GDE.merk;if(man)snack(GD.err)}
+  GD.v=o.v|0||1;let ex=null;if(o.h)try{await gdExport(o.h,man)}catch(e){ex=e}else{GD.ht=0;GD.hs=0}
+  gdKeep();try{await gdSave()}catch(e){gdSoon()}if(ex)throw ex;ok=true}catch(e){const m=e&&e.message,z=gdMB(GD.hs),d=e&&e.d||'';GD.err=m==='alt'?'Dein Export ist '+z+' groß. Dafür braucht dein Skript einmal die neue Fassung.':m==='laden'?'Der Export ('+z+') ließ sich nicht herunterladen. '+(gdHint(d)||(d?'Google meldet: '+d.slice(0,180):'Versuche es noch einmal im WLAN.')):m==='net'&&GD.bt?GDE.weg:GDE[m]||GDE.merk;GD.alt=m==='alt';if(man&&!$('#gdst'))snack(GD.err)}
  GD.busy=false;GD.note='';gdUI(1);return ok}
 async function gdSave(){if(!gdOk()||!GD.dirty)return;GD.dirty=0;try{const r=await gdAsk({t:'sichern',i:GD.si,d:'{"dev":"'+GD.id+'",'+snap().slice(1)});if(!r.ok)throw gdErr('merk');GD.bt=r.m||Date.now();if(r.i)GD.si=r.i;gdKeep()}catch(e){GD.dirty=1;gdKeep();throw e}}
 /* Nach Änderungen: spätestens nach einer Minute sichern, beim Verlassen sofort */
 function gdSoon(){if(!GD.on)return;if(!GD.dirty){GD.dirty=1;gdKeep()}if(!GD.tm)GD.tm=setTimeout(()=>{GD.tm=null;if(!GD.busy)gdSave().catch(()=>{})},6e4)}
 document.addEventListener('visibilitychange',()=>{if(!gdOk())return;if(document.hidden){if(GD.dirty&&!GD.busy)gdSave().catch(()=>{})}else if(Date.now()-GD.rt>12e5)gdSync(0)});
-function gdUI(full){const e=$('#gdst');if(e){if(full&&tab==='vital'&&sub.vital==='import'&&$('#modal').hidden){renderVital();return}e.innerHTML=gdState()}}
-const gdState=()=>GD.busy?esc(GD.note||'Verbinde …'):GD.err?'<span style="color:var(--bad)">'+esc(GD.err)+'</span>':(GD.ht?'Export vom <b>'+tsTxt(GD.ht)+' Uhr</b>'+(Date.now()-GD.ht>4*864e5?', der geplante Export läuft offenbar nicht mehr':'')+'.':'Verbunden. Der erste Export von Health Connect liegt noch nicht in Drive, die App holt ihn dann von selbst.')+'<br>'+(GD.bt?'Sicherung vom '+tsTxt(GD.bt)+' Uhr.':'Die erste Sicherung folgt gleich.');
+function gdUI(full){const e=$('#gdst');if(e){if(full&&tab==='vital'&&sub.vital==='import'&&($('#modal').hidden||$('#gdu'))){renderVital();return}e.innerHTML=gdState()}}
+const gdState=()=>GD.busy?esc(GD.note||'Verbinde …'):GD.err?'<span style="color:var(--bad)">'+esc(GD.err)+'</span>':(GD.ht?'Export vom <b>'+tsTxt(GD.ht)+' Uhr</b>'+(GD.hs?', '+gdMB(GD.hs):'')+(GD.wait?'. Er wartet auf WLAN, „Jetzt abgleichen“ lädt ihn sofort':'')+(Date.now()-GD.ht>4*864e5?', der geplante Export läuft offenbar nicht mehr':'')+'.':'Verbunden. Der erste Export von Health Connect liegt noch nicht in Drive, die App holt ihn dann von selbst.')+'<br>'+(GD.bt?'Sicherung vom '+tsTxt(GD.bt)+' Uhr.':'Die erste Sicherung folgt gleich.');
 function gdCard(){if(!gdCan())return'<div class="card"><h3>Google Drive</h3><p class="small">Die dauerhafte Verbindung geht nur in der App auf deinem Startbildschirm, nicht hier in Claude.</p></div>';
- return gdOk()?'<div class="card"><h3>Google Drive</h3><p class="small" id="gdst" role="status">'+gdState()+'</p><div class="row"><button class="pri" data-gdr>Jetzt abgleichen</button>'+(GD.err?'<button data-gdo>Prüfen</button>':'<button data-gdc>Code für ein anderes Gerät</button>')+'<button data-gdx>Trennen</button></div><p class="small mute" style="margin:10px 0 0">Läuft bei jedem Start von selbst.</p></div>':
+ return gdOk()?'<div class="card"><h3>Google Drive</h3><p class="small" id="gdst" role="status">'+gdState()+'</p><div class="row"><button class="'+(GD.alt&&GD.err?'':'pri')+'" data-gdr>Jetzt abgleichen</button>'+(GD.err?'<button data-gdo'+(GD.alt?' class="pri"':'')+'>'+(GD.alt?'Skript erneuern':'Prüfen')+'</button>':'<button data-gdc>Code für ein anderes Gerät</button>')+'<button data-gdx>Trennen</button></div><p class="small mute" style="margin:10px 0 0">Läuft bei jedem Start von selbst.</p></div>':
  '<div class="card"><h3>Google Drive dauerhaft verbinden</h3><p class="small">Einmal einrichten, danach holt die App deinen Health-Connect-Export bei jedem Start von selbst und sichert ihre Daten in deinem Drive. Ohne Freigabefenster.</p><button class="pri" data-gdo>Einrichten</button></div>'}
-function gdOpen(){gdKey();openModal('<h2>Google Drive verbinden</h2><div class="two gdm"><ol class="wst gdl"><li>Am Handy in den Einstellungen „Health Connect“ suchen: „Geplanter Export“, täglich, nach Google Drive.</li><li>Das Skript von diesem Gerät an den Computer schicken.<span class="row"><button data-gdcp>Kopieren</button>'+(navigator.share?'<button data-gdsh>Teilen</button>':'')+'</span></li><li>Auf <b>script.google.com</b> ein neues Projekt öffnen, alles durch das Skript ersetzen, speichern. Oben „Ausführen“ und den Zugriff erlauben: „Erweitert“, dann unten der Projektname.</li><li>„Bereitstellen“, „Neue Bereitstellung“, „Web-App“. Ausführen als <b>Ich</b>, Zugriff <b>Jeder</b>.</li></ol><div class="gdr"><h3>Web-App-Adresse</h3><span class="row gdi"><input id="gdu" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec" aria-label="Web-App-Adresse" value="'+esc(GD.u)+'"><button class="pri" data-gdv>'+(GD.u?'Prüfen':'Verbinden')+'</button></span><p class="small" id="gdm" role="status"></p><div id="gdc"></div><p class="small mute">Gib Skript und Adresse nicht weiter, darin steckt dein Schlüssel.</p></div></div>','vital');if(gdOk()&&GD.err)gdConnect()}
+function gdOpen(){gdKey();const up=gdOk()&&GD.v<3;openModal('<h2>'+(up?'Skript erneuern':'Google Drive verbinden')+'</h2><div class="two gdm"><ol class="wst gdl">'+(up?'<li>Das neue Skript an deinen Computer schicken.<span class="row"><button data-gdcp>Kopieren</button>'+(navigator.share?'<button data-gdsh>Teilen</button>':'')+'</span></li><li>Auf <b>script.google.com</b> dein Projekt öffnen, alles durch das neue Skript ersetzen, speichern.</li><li>Oben <b>start</b> wählen, „Ausführen“ und den Zugriff erlauben: „Erweitert“, dann unten der Projektname.</li><li>„Bereitstellen“, „Bereitstellungen verwalten“, Stift, Version <b>Neue Version</b>, „Bereitstellen“.</li><li>Hier auf „Prüfen“ tippen, die Adresse bleibt gleich.</li></ol>':'<li>Am Handy in den Einstellungen „Health Connect“ suchen: „Geplanter Export“, täglich, nach Google Drive.</li><li>Das Skript von diesem Gerät an den Computer schicken.<span class="row"><button data-gdcp>Kopieren</button>'+(navigator.share?'<button data-gdsh>Teilen</button>':'')+'</span></li><li>Auf <b>script.google.com</b> ein neues Projekt öffnen, alles durch das Skript ersetzen, speichern. Oben <b>start</b> wählen, „Ausführen“ und den Zugriff erlauben: „Erweitert“, dann unten der Projektname.</li><li>„Bereitstellen“, „Neue Bereitstellung“, „Web-App“. Ausführen als <b>Ich</b>, Zugriff <b>Jeder</b>.</li></ol>')+'<div class="gdr"><h3>Web-App-Adresse</h3><span class="row gdi"><input id="gdu" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec" aria-label="Web-App-Adresse" value="'+esc(GD.u)+'"><button class="pri" data-gdv>'+(GD.u?'Prüfen':'Verbinden')+'</button></span><p class="small" id="gdm" role="status"></p><div id="gdc"></div><p class="small mute">Gib Skript und Adresse nicht weiter, darin steckt dein Schlüssel.</p></div></div>','vital');if(gdOk()&&GD.err&&!up)gdConnect()}
 const gdSay=(t,bad)=>{const e=$('#gdm');if(e){e.textContent=t;e.style.color=bad?'var(--bad)':'var(--ok)'}else snack(t)};
 /* Nimmt die Adresse, die Bereitstellungs-ID, den Code eines anderen Geräts oder die Schlüsselzeile */
 function gdParse(v){v=String(v||'').replace(/\s+/g,' ').trim();const k=/(?:SCHLUESSEL\s*=\s*['"„‚‘’“”]?|#)([0-9a-f]{40})/i.exec(v)||/^([0-9a-f]{40})$/i.exec(v),u=/https:\/\/script\.google\.com\/[^\s#?]*?\/s\/([\w-]+)\/(exec|dev)/.exec(v),id=/^AKfy[\w-]{30,}$/.exec(v);return{k:k?k[1].toLowerCase():'',u:u&&u[2]==='exec'?u[0]:id?'https://script.google.com/macros/s/'+v+'/exec':'',dev:!!(u&&u[2]==='dev'),ed:/script\.google\.com\/.*(projects|\/edit|\/d\/)/.test(v),lib:/\/library\//.test(v)}}
@@ -2299,8 +2330,9 @@ async function gdConnect(){if(GD.chk)return;const a=gdParse($('#gdu').value),kx=
  if(!a.u){gdSay(a.dev?'Das ist die Testadresse. Nimm die mit /exec am Ende.':a.lib?'Das ist die Adresse der Bibliothek. Darunter steht die der Web-App mit /exec am Ende.':a.ed?'Das ist die Adresse des Editors. Die richtige steht unter „Bereitstellen“, „Bereitstellungen verwalten“ und endet mit /exec.':'Das ist keine Web-App-Adresse. Sie beginnt mit https://script.google.com und endet mit /exec.',1);return}
  if(kx&&!kx.k){gdSay('Darin steht kein Schlüssel. Kopiere die ganze Zeile mit SCHLUESSEL.',1);return}
  const o={u:GD.u,k:GD.k,on:GD.on};GD.u=GD.nu=a.u;const k=(kx&&kx.k)||a.k;if(k)GD.k=k;GD.chk=1;c.innerHTML='';gdSay('Prüfe …');let T;try{T=await gdTest()}finally{GD.chk=0}
- if(!T.ok){Object.assign(GD,o);const s=$('#gdm');if(s)s.textContent='';if($('#gdc'))$('#gdc').innerHTML=gdChk(T.R);else snack(GDE[T.e.message]||GDE.merk);return}
- const neu=o.u!==GD.u||o.k!==GD.k||!o.on;GD.on=1;GD.err='';if(neu){GD.sig='';GD.bt=0;GD.si='';GD.dirty=1}gdKeep();closeModal();show(tab);snack(T.o.h?'Google Drive ist verbunden':'Verbunden, der erste Export kommt noch');SFX.go();gdSync(1)}
+ if(!T.con)Object.assign(GD,o);else{const neu=o.u!==GD.u||o.k!==GD.k||!o.on;GD.on=1;GD.v=T.o.v|0||1;if(neu){GD.sig='';GD.bt=0;GD.si='';GD.dirty=1}if(T.ok){GD.err='';GD.alt=false}gdKeep();if(!T.ok){gdUI(1);if(tab==='vital')show(tab);gdSync(0)}}
+ if(!T.ok){const s=$('#gdm');if(s)s.textContent='';if($('#gdc'))$('#gdc').innerHTML=gdChk(T.R);else snack(GDE[T.e.message]||GDE.merk);return}
+ closeModal();show(tab);snack(T.o.h?'Google Drive ist verbunden':'Verbunden, der erste Export kommt noch');SFX.go();gdSync(1)}
 document.addEventListener('click',ev=>{const q1=s=>ev.target.closest(s);let b;
  if(q1('[data-gdo]')){gdOpen();SFX.click();return}if(q1('[data-gdr]')){gdSync(1);SFX.click();return}if(q1('[data-gdv]')){gdConnect();return}
  if(b=q1('[data-gdcp]')){const f=()=>{const t=document.createElement('textarea');t.value=gdScript();document.body.appendChild(t);t.select();let k=false;try{k=document.execCommand('copy')}catch(e){}t.remove();b.textContent=k?'Kopiert':'Nicht möglich'};try{navigator.clipboard.writeText(gdScript()).then(()=>{b.textContent='Kopiert'},f)}catch(e){f()}return}
