@@ -1,6 +1,6 @@
-# Fitness
+# Health
 
-Trainings-App für drei Schwerpunkte: Stärke, Kardio und Fokus. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
+Gesundheits- und Trainings-App: Stärke, Kardio, Fokus und Rauchfrei. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
 
 App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
@@ -15,10 +15,12 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Geführte Kardio-Einheiten (Gehen, Zone 2, Tempo, Intervalle 4×4) mit Live-Puls, Zonenvorgabe und Auswertung
 - Entlastungswoche nach sechs durchgehenden Trainingswochen, leichtere Einheit bei schlechter Erholung
 - Fahrten aus [Indoor Cycling](https://wilhelmsali-creator.github.io/pixelrad/) werden im selben Browser übernommen
+- Rauchfrei: Stopptag mit Vorbereitung, Tagesimpulse, Soforthilfe bei Verlangen (Atmen, Bewegen, Muster merken, eigene Gründe), Wenn-dann-Pläne, Hilfsmittel im Vergleich, Körper-Zeitleiste, Sparziel und Umgang mit Ausrutschern
+- Eiweiß-Tagesziel zum Antippen (Stärke › Körper)
 - Protokolle für Stärke, Kardio und Fokus; Einträge lassen sich einzeln löschen
-- Google Health automatisch einlesen (Vital › Import): täglicher Export von Health Connect ohne Abo, dazu Google-Health-Export, Takeout, TCX und GPX aus einem Ordner
+- Google Drive dauerhaft verbinden (Vital › Import): Ein eigenes Apps-Script im Google-Konto gibt der App den täglichen Health-Connect-Export und legt eine Sicherung ab, ohne Freigabefenster; dazu Google-Health-Export, Takeout, TCX und GPX aus Dateien oder Ordnern
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
-- Daten liegen nur auf dem Gerät; unter Profil auf Wunsch als Datei in einem Ordner deiner Wahl
+- Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Sicherung im eigenen Google Drive oder als Datei in einem Ordner
 
 Schrift: Gabarito (SIL Open Font License 1.1), Symbole: eigener Satz
