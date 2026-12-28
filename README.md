@@ -6,6 +6,11 @@ App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelm
 
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 
+- Dein Tag: alle Bereiche in einer Reihenfolge nach Tageszeit und Tagesform, der nächste Schritt startet mit einem Tippen
+- Tagesansicht für jeden Tag (Wochenstreifen, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
+- Empfehlungen über alle Bereiche: die drei Punkte, die gerade am meisten bringen
+- Fitness-Check alle vier Wochen: Liegestütze, Unterarmstütz, Kniebeugen, Einbeinstand, dazu Reaktion, VO₂max und Ruhepuls
+- Einheiten ohne Handy nachtragen (Kardio, Kraft, Fokus, Mobility)
 - Design in Schwarz und Gelb; Stärke rot (Bizeps), Kardio grün (Herz), Fokus lila (Gehirn)
 - Schwerpunkte je Muskelgruppe (Erhalten, Aufbauen, Schwerpunkt) und Trainingstage wählbar, die App stellt daraus vier Einheiten zusammen; beim Schwerpunkt Oberkörper als Push/Pull mit einer Beinübung je Trainingstag
 - Mobility mit wählbaren Schwerpunkten (Hüfte, Schultern & Brust, Rücken, Beine, Nacken & Arme) und 23 einzeln einsehbaren Übungen
@@ -13,7 +18,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
 - Bewertung je Muskelgruppe aus Umfang, Kontinuität und Leistung
 - Geführte Kardio-Einheiten (Gehen, Zone 2, Tempo, Intervalle 4×4) mit Live-Puls, Zonenvorgabe und Auswertung
-- Entlastungswoche nach sechs durchgehenden Trainingswochen, leichtere Einheit bei schlechter Erholung
+- Entlastungswoche nach sechs durchgehenden Trainingswochen, halbe Satzzahl bei schlechter Erholung oder hoher Belastung
 - Fahrten aus [Indoor Cycling](https://wilhelmsali-creator.github.io/pixelrad/) werden im selben Browser übernommen
 - Rauchfrei: Rauchprotokoll und Vorbereitung vor dem Stopptag, Tagesimpulse, Soforthilfe bei Verlangen (Atmen, Bewegen, Muster merken, eigene Gründe, Kontaktperson), Erkennung der heiklen Tageszeit, Wenn-dann-Pläne, Tages-Check für den Entzug, Begleiter für Hilfsmittel, Belohnungen, Körper-Zeitleiste und Umgang mit Ausrutschern
 - Eiweiß-Tagesziel zum Antippen (Stärke › Körper)
