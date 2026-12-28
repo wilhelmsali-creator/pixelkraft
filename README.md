@@ -25,6 +25,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Protokolle für Stärke, Kardio und Fokus; Einträge lassen sich einzeln löschen
 - Google Health direkt (Vital › Import), der einzige Import: Die App meldet sich einmal mit einem eigenen Google-Zugang (persönlicher Modus) an und gleicht Schlaf, Ruhepuls, HRV, Schritte, Aktivzonen, Gewicht, Cardio-Fitness und Trainings samt Pulsverlauf bei jedem Start still im Hintergrund über die Google Health API ab, ohne Freigabefenster und ohne Einblendung. Zugang und Anmeldung bleiben auf dem Gerät und stehen nicht in diesem Repo
 - Schlafseite mit Schlafnote, Phasen im Verlauf der Nacht und Nachtwerten (Ruhepuls, HRV, Atemfrequenz, Blutsauerstoff, Hauttemperatur) im eigenen Normalbereich; sind mindestens zwei zugleich auffällig, rät die App zur Pause. Verlauf aller Werte über 14 Tage, 3 Monate oder ein Jahr
+- Wettkampf unter Kardio › Ziele: Aus Datum, Strecke und Höhenmetern entsteht ein Aufbau in Wochen mit Leistungskilometern, Entlastungswochen, ruhigem Ausklang und passender langer Einheit. Pulszonen rechnen mit dem gemessenen Ruhepuls; höher gemessener Maximalpuls lässt sich übernehmen
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
 - Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Datei in einem Ordner oder als Backup
