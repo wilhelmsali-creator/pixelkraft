@@ -19,7 +19,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Bewertung je Muskelgruppe aus Umfang, Kontinuität und Leistung
 - Geführte Kardio-Einheiten (Gehen, Zone 2, Tempo, Intervalle 4×4) mit Live-Puls, Zonenvorgabe und Auswertung
 - Entlastungswoche nach sechs durchgehenden Trainingswochen, halbe Satzzahl bei schlechter Erholung oder hoher Belastung
-- Fahrten aus [Indoor Cycling](https://wilhelmsali-creator.github.io/pixelrad/) werden im selben Browser übernommen
+- Indoor-Rad (Ordner `rad/`, früher eigene App „Indoor Cycling“): Welten, Duelle, Quests und FTP-Test mit Smart Trainer. Health startet das empfohlene Training direkt mit Leistungsvorgabe und liefert Tagesform, Gewicht und Pulszonen; Fahrten landen mit Puls und Watt im Kardio-Protokoll, Level und Ausrüstung in der Sicherung
 - Rauchfrei: Rauchprotokoll und Vorbereitung vor dem Stopptag, Tagesimpulse, Soforthilfe bei Verlangen (Atmen, Bewegen, Muster merken, eigene Gründe, Kontaktperson), Erkennung der heiklen Tageszeit, Wenn-dann-Pläne, Tages-Check für den Entzug, Begleiter für Hilfsmittel, Belohnungen, Körper-Zeitleiste und Umgang mit Ausrutschern
 - Eiweiß-Tagesziel zum Antippen (Stärke › Körper)
 - Protokolle für Stärke, Kardio und Fokus; Einträge lassen sich einzeln löschen

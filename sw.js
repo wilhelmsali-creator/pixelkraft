@@ -1,9 +1,9 @@
-const C='pixelkraft-v24',SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sc-rauch.png','./sc-kraft.png','./sc-kardio.png','./sc-fokus.png'];
+const C='pixelkraft-v25',SHELL=['./index.html','./rad/index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./sc-rauch.png','./sc-kraft.png','./sc-kardio.png','./sc-fokus.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pixelkraft-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Seite: neueste Fassung aus dem Netz, nach 2,5 s oder ohne Netz sofort aus dem Speicher
-async function page(e){const c=await caches.open(C),old=await c.match('./index.html');
- const net=fetch('./index.html',{cache:'no-cache'}).then(async x=>{if(!x.ok)throw 0;await c.put('./index.html',x.clone());return x});
+async function page(e){const f=/\/rad\/(index\.html)?$/.test(new URL(e.request.url).pathname)?'./rad/index.html':'./index.html',c=await caches.open(C),old=await c.match(f);
+ const net=fetch(f,{cache:'no-cache'}).then(async x=>{if(!x.ok)throw 0;await c.put(f,x.clone());return x});
  e.waitUntil(net.then(()=>{},()=>{}));if(!old)return net;
  return Promise.race([net.catch(()=>old),new Promise(ok=>setTimeout(()=>ok(old),2500))])}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

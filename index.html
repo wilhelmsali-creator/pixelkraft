@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="health-rad" content="rad/">
 <title>Health</title>
 <meta name="claude:search" content="Health ist eine Gesundheits- und Trainings-App für Querformat und Vollbild: Stärke, Kardio, Fokus und Rauchfrei. Ein 3D-Sportler zeigt jede Übung, die arbeitenden Muskeln leuchten rot. Trainingsplan mit Schwerpunkten, geführte Kardio-Einheiten mit Pulszonen, Atemübungen und Meditation, Rauchstopp mit Soforthilfe, Wenn-dann-Plänen und Tagesimpulsen, Eiweißziel, Vitalwerte aus Google Drive, Tagebuch, Protokolle und Erfolge. Klares Design in Schwarz und Gelb.">
 <style>
@@ -1597,7 +1598,7 @@ function actType(n){n=String(n||'').toLowerCase();if(/weight|gewicht|kraft|stren
  if(/bik|cycl|rad|ride|gravel|mtb|velo|e-?bike/.test(n))return'ride';if(/hik|wander|berg|mountaineer/.test(n))return'hike';if(/walk|geh|spazier/.test(n))return'walk';if(/swim|schwimm/.test(n))return'swim';if(/row|ruder|kayak|kanu|paddel/.test(n))return'row';if(/ski|langlauf|snow/.test(n))return'ski';return'other'}
 function prAvail(){try{return!!localStorage.getItem('pixelrad.v1')}catch(e){return false}}
 function syncPixelrad(){let P0;try{P0=JSON.parse(localStorage.getItem('pixelrad.v1'))}catch(e){P0=null}if(!P0)return 0;const L=[];
- (Array.isArray(P0.hist)?P0.hist:[]).forEach(h=>{if(!h||!/^\d{4}-\d{2}-\d{2}$/.test(h.d)||!(h.t>=60))return;L.push({id:'pr:'+h.d+':'+h.t+':'+(h.km||0),d:kd(h.d)+12*3600e3,t:'indoor',n:'Indoor Cycling'+(h.w?' · '+h.w:''),min:Math.round(h.t/6)/10,km:+h.km||0,hm:+h.hm||0,hr:+h.hr||0,kc:+h.kc||0,src:'pr'})});
+ (Array.isArray(P0.hist)?P0.hist:[]).forEach(h=>{if(!h||!/^\d{4}-\d{2}-\d{2}$/.test(h.d)||!(h.t>=60))return;L.push({id:'pr:'+h.d+':'+h.t+':'+(h.km||0),d:h.ts>0?h.ts-Math.round(h.t)*1000:kd(h.d)+12*3600e3,t:'indoor',n:'Indoor-Rad'+(h.w?' · '+h.w:''),...(h.ts>0?{tm:1}:{}),...(h.p>0?{pw:Math.round(h.p)}:{}),...(Array.isArray(h.hz)&&h.hz.length===6?{z:h.hz.map(x=>+x||0)}:{}),...(h.hx>0?{hx:h.hx}:{}),...(Array.isArray(h.hs)&&h.hs.length>7?{s:h.hs}:{}),min:Math.round(h.t/6)/10,km:+h.km||0,hm:+h.hm||0,hr:+h.hr||0,kc:+h.kc||0,src:'pr'})});
  const added=mergeActs(L);added.forEach(a=>pushList('cardio',a));if(added.length)saveC();let nv=0;
  if(P0.vital&&typeof P0.vital==='object')Object.keys(P0.vital).forEach(k=>{const v=P0.vital[k];if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(k))return;const o=Object.assign({},H[k]||{});let ch=false;if(o.sl>0&&o.sv!==9){delete o.sl;ch=true}const newer=(+v.upd||0)>(+o.pu||(o.sv===9?+o.upd||0:0));[['sl',.5,16],['rhr',25,130],['hrv',1,300],['vo2',10,90],['rdy',1,100]].forEach(([m,a,b])=>{const x=+v[m];if(x>=a&&x<=b&&(o[m]==null||(newer&&o[m]!==x))){o[m]=x;if(m==='sl')o.sv=9;ch=true}});if(ch){o.pu=+v.upd||1;o.upd=Date.now();H[k]=o;pushVital(k);nv++}});
  if(nv)saveH();if(added.length||nv)MEMO={};return added.length}
@@ -1688,7 +1689,7 @@ function isDup(b,a){if(a.mn||b.mn)return a.mn!==b.mn&&a.t===b.t&&dk(a.d)===dk(b.
 /* Schwimmen erkennt die Uhr oft falsch: automatisch erkannte Schwimmeinheiten werden nicht übernommen */
 const noSwim=a=>a.t==='swim'&&a.au;
 function mergeActs(list){const added=[];list.forEach(a=>{if(isDel('c',a))return;if(noSwim(a)){const x=AC.filter(b=>b.t==='swim'&&(b.id===a.id||isDup(b,a)));x.forEach(b=>dropList('cardio',b.id));if(x.length)AC=AC.filter(b=>!x.includes(b));return}
- const same=AC.find(b=>b.id===a.id);if(same){if(a.au&&!same.au)same.au=1;let ch=0;['km','hm','hr','kc','hx','z','s','rc'].forEach(k=>{if(!same[k]&&a[k]){same[k]=a[k];ch=1}});if(ch)pushList('cardio',same);return}const dup=AC.find(b=>isDup(b,a));if(dup){let ch=false;if(a.au&&!dup.au){dup.au=1;ch=true}['km','hm','hr','kc','hx','z','s','rc'].forEach(k=>{if(!dup[k]&&a[k]){dup[k]=a[k];ch=true}});if(ch)pushList('cardio',dup);return}AC.push(a);added.push(a)});AC.sort((a,b)=>b.d-a.d);return added}
+ const same=AC.find(b=>b.id===a.id);if(same){if(a.au&&!same.au)same.au=1;let ch=0;['km','hm','hr','kc','hx','z','s','rc','pw'].forEach(k=>{if(!same[k]&&a[k]){same[k]=a[k];ch=1}});if(ch)pushList('cardio',same);return}const dup=AC.find(b=>isDup(b,a));if(dup){let ch=false;if(a.au&&!dup.au){dup.au=1;ch=true}['km','hm','hr','kc','hx','z','s','rc','pw'].forEach(k=>{if(!dup[k]&&a[k]){dup[k]=a[k];ch=true}});if(ch)pushList('cardio',dup);return}AC.push(a);added.push(a)});AC.sort((a,b)=>b.d-a.d);return added}
 async function importFiles(files,quiet){const acc={},acts=[],rel=/(sleep|resting|variab|hrv|zone|weight|gewicht|schlaf|ruhepuls|pixelrad|pixelkraft|vital|vo2|cardio.?fitness|demographic|readiness|tagesform)/i;let bad=0,seen=0;const hc=hcNew(),ids=new Map(),since=quiet&&S.hcT?S.hcT-10*864e5:Date.now()-420*864e5;const say=t=>{const e=$('#vimp')||$('#cimp');if(e)e.textContent=t};
  const proc=(name,text)=>{try{const nm=name.toLowerCase();if(/\.tcx$/.test(nm))parseTCX(text,'tcx',acts);else if(/\.gpx$/.test(nm))parseGPX(text,'gpx',acts);
    else if(ACTRE.test(nm)&&!rel.test(nm)){if(/\.json$/.test(nm))parseActJSON(JSON.parse(text),'gh',acts);else parseActCSV(csvRows(text),'csv',acts)}
@@ -2444,7 +2445,7 @@ setTimeout(()=>gdSync(0),1800);
 function impCard(){const f=HCF.handle,cf=canFile(),dn=VDIR.name;
  return'<div class="two imp">'+gdCard()+'<div class="card"><h3>Andere Wege</h3><div class="iml"><div><span><b>Datei „Health Connect.zip“</b><small>'+(f?(HCF.err?esc(HCF.err):HCF.auto?'Verknüpft'+(S.hcT?', zuletzt '+tsTxt(S.hcT)+' Uhr':''):'Verknüpft, Freigabe nötig'):'Fragt nach jedem Neustart der App einmal nach')+'</small></span>'+(f?'<button data-hcr>Einlesen</button><button data-hcx>Lösen</button>':cf?'<button data-hcp>Verknüpfen</button>':'<label class="btnl" for="vfile">Wählen</label>')+'</div>'+
  '<div><span><b>Ordner'+(dn?' „'+esc(dn)+'“':' auf dem Handy')+'</b><small>'+(dn?(VDIR.auto?'Neue Dateien werden beim Start gelesen':'Freigabe nötig'):'Google Health, Takeout, TCX und GPX')+'</small></span>'+(dn?'<button data-dirre>Einlesen</button><button data-diroff>Lösen</button>':'<button data-dirpick>Wählen</button>')+'</div>'+
- '<div><span><b>Einzelne Dateien</b><small>ZIP, CSV, JSON, TCX oder GPX</small></span><label class="btnl" for="vfile">Wählen</label></div>'+(prAvail()?'<div><span><b>Indoor Cycling</b><small>Fahrten aus der Rad-App</small></span><button data-prsync>Abgleichen</button></div>':'')+'</div></div></div><input hidden type="file" id="vfile" multiple accept=".zip,.csv,.json,.ndjson,.txt,.tcx,.gpx"><input type="file" id="vdirIn" webkitdirectory multiple hidden><p class="small" id="vimp" role="status" style="margin:0 4px"></p>'}
+ '<div><span><b>Einzelne Dateien</b><small>ZIP, CSV, JSON, TCX oder GPX</small></span><label class="btnl" for="vfile">Wählen</label></div>'+'</div></div></div><input hidden type="file" id="vfile" multiple accept=".zip,.csv,.json,.ndjson,.txt,.tcx,.gpx"><input type="file" id="vdirIn" webkitdirectory multiple hidden><p class="small" id="vimp" role="status" style="margin:0 4px"></p>'}
 
 /* ================= Dein Tag: alle Bereiche in einer Reihenfolge ================= */
 const usedIn=(o,n)=>{const a=addD(dk(Date.now()),-n);return Object.keys(o).some(k=>k>a)};
@@ -2457,7 +2458,7 @@ function dayPlan(){const now=Date.now(),td=dk(now),D0=new Date(),h=D0.getHours()
  if(S.cur)add('train','s',uName(S.cur.un)[0],'Training läuft',{hot:1});
  else if(s0.done)add('train','s',uName(s0.u.n)[0],raw.sets?pl(raw.sets,'Satz','Sätze')+' geschafft':'Geschafft',{done:1});
  else if(u)add('train','s',uName(u.n)[0],st?'Heute besser Pause, bleibt offen':late?'Zu spät für heute, bleibt offen':'etwa '+estMin(effU(u))+' Min.'+(li.on?', halbe Satzzahl':'')+(od?', offen '+odTxt(od):''),{wait:st||late});
- {const c=raw.cmin;add('kardio','c',r.co?'Kardio':'Kardio: '+cr.s,r.co?got(c):c>=1?rest(S.tg.cardio-c)+' bis zum Ziel':late?'Zu spät für heute':cr.w.split('. ')[0].replace(/\.$/,''),{b:'❯',done:r.co,wait:late})}
+ {const c=raw.cmin;add('kardio','c',r.co?'Kardio':(radOn(cr.p)?'Indoor-Rad: ':'Kardio: ')+(radOn(cr.p)?cr.s.replace('gehen','locker'):cr.s),r.co?got(c):c>=1?rest(S.tg.cardio-c)+' bis zum Ziel':late?'Zu spät für heute':cr.w.split('. ')[0].replace(/\.$/,''),{b:radOn(cr.p)?'▶':'❯',done:r.co,wait:late})}
  if((!u&&!s0.done&&!S.cur)||S.mf.length||S.mob.some(m=>now-m.d<14*864e5)){const m=raw.mob/60;add('mob','s','Mobility',m>=S.tg.mob?got(m):m>=1?rest(S.tg.mob-m):S.tg.mob+' Min.'+(S.mf.length?', '+S.mf.map(maName).join(', '):''),{done:m>=S.tg.mob,ic:'\ue006'})}
  {const f=raw.fsec/60;add('fokus','f',r.fo?'Fokus':TECH[fr.k].n,r.fo?got(f):f>=1?rest(S.tg.focus-f)+' bis zum Ziel':fr.w.replace(/^Passt (jetzt|heute): /,(m,x)=>x==='jetzt'?'Jetzt: ':'').replace(/\.$/,''),{done:r.fo})}
  if(usedIn(S.eat,14)){const g=eatG(td),t=protT();add('eat','s','Eiweiß',g>=t?g+' g geschafft':g?'noch '+(t-g)+' g':'Ziel '+t+' g',{b:'❯',done:g>=t})}
@@ -2471,7 +2472,7 @@ function dayOpen(){const P=dayPlan(),sg=P.li.on&&P.u&&!strained();openModal('<h2
 const goTo=q=>{const[t,v,w]=q.split('.');if(v){sub[t]=v;if(v==='rang')rangV=w||'r'}show(t)};
 function dayGo(id){const inM=!$('#modal').hidden;closeModal();
  if(id==='train'){if(S.cur){openSess();return}const s0=sched()[0],u=s0.u&&!s0.done?s0.u:nextOpenU();selUnit=null;startTraining(u.id)}
- else if(id==='kardio'){kSel='';goTo('kardio.train')}else if(id==='mob')mobStart();else if(id==='fokus')focusStart(fokRec().k);
+ else if(id==='kardio'){kSel='';const p=cardioRec().p;if(!radOn(p)||!radGo(p,kMin(p)))goTo('kardio.train')}else if(id==='mob')mobStart();else if(id==='fokus')focusStart(fokRec().k);
  else if(id==='eat')goTo('train.rang.p');else if(id==='buch')goTo('vital.buch');else if(id==='rfv')goTo('rauch.plan');else if(id==='rfc')rfCheck();
  else if(id==='rfp'){S.rf.pr[dk(Date.now())]=1;SFX.sw();vib(60);rfSave();show(tab);if(inM)dayOpen()}}
 
@@ -2481,7 +2482,7 @@ const dayN=k=>Math.round((kd(k)-kd(dk(Date.now())))/864e5);
 function dayRows(k){const L=[],on=x=>dk(x.d)===k,o=dayN(k),add=(d,p,t,s,ic)=>L.push([d,p,t,s,ic||PIC[p]]),mt=s=>Math.max(1,Math.round(s/60))+' Min.';
  if(o>=0){const e=sched()[o],u=e&&(e.u||(!o&&overdue()?nextOpenU():null));if(e&&u&&!e.done)add(o?1:0,'s',(o?'Geplant: ':'Offen: ')+uName(u.n)[0],'etwa '+estMin(o?u:effU(u))+' Min.');if(e&&o){const c=cardioRec(o);add(2,'c','Geplant: Kardio',c.t)}}
  F.filter(on).forEach(f=>add(f.d,'s',uName(f.boss||'Training')[0]+(f.light?', leicht':''),mt(f.dur/1000)+', '+pl(f.sets.length,'Satz','Sätze')+(f.vol?', '+fmt(Math.round(f.vol))+' kg':'')+((f.prs||[]).length?', '+pl(f.prs.length,'Rekord','Rekorde'):'')));
- AC.filter(on).forEach(a=>add(a.d,'c',(CT[a.t]||CT.other)[0],minTxt(a.min)+(a.km?', '+fmt(Math.round(a.km*10)/10)+' km':'')+(a.hm?', '+Math.round(a.hm)+' hm':'')+(a.hr?', Ø '+Math.round(a.hr)+' bpm':'')));
+ AC.filter(on).forEach(a=>add(a.d,'c',(CT[a.t]||CT.other)[0],minTxt(a.min)+(a.km?', '+fmt(Math.round(a.km*10)/10)+' km':'')+(a.hm?', '+Math.round(a.hm)+' hm':'')+(a.hr?', Ø '+Math.round(a.hr)+' bpm':'')+(a.pw?', Ø '+a.pw+' W':'')));
  S.mob.filter(on).forEach(m=>add(m.d,'s','Mobility',mt(m.s),'\ue006'));
  FK.filter(on).forEach(x=>add(x.d,'f',TECH[x.t]?TECH[x.t].n:'Fokus',mt(x.s)+(x.e!=null?', danach '+FXW(x.e):'')));
  const rt=S.rt.filter(on);if(rt.length)add(rt[0].d,'f','Reaktion',Math.min(...rt.map(x=>x.ms))+' ms');
@@ -2542,7 +2543,7 @@ const rfWk=i=>{const w=wkOf(Date.now())-i*7*864e5+36e5,r=S.rf,td=dk(Date.now());
 let fcS='pu',FCR=null;
 const fcV=(k,v)=>v==null?'–':v+(FCT.find(t=>t[0]===k)[3]==='s'?' s':''),fcL=k=>S.fc.filter(c=>c[k]!=null);
 function fcAuto(){const now=Date.now(),D=864e5,o=[],pk=(a,b,m)=>{const v=keys().filter(k=>{const t=kd(k);return t>now-b*D&&t<=now-a*D&&H[k][m]>0}).map(k=>H[k][m]);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null},rt=(a,b)=>{const v=S.rt.filter(x=>x.d>now-b*D&&x.d<=now-a*D).map(x=>x.ms);return v.length?rtMed(v):null},R=Math.round,ad=(l,a,b,u,low,f)=>{if(a!=null)o.push([l,f(a)+u,b==null?null:(low?-1:1)*(f(a)-f(b)),u,low])};
- ad('Reaktion',rt(0,14),rt(14,56),' ms',1,R);ad('VO₂max',pk(0,14,'vo2'),pk(21,70,'vo2'),'',0,x=>R(x*10)/10);ad('Ruhepuls',pk(0,7,'rhr'),pk(21,42,'rhr'),' bpm',1,R);return o}
+ ad('Reaktion',rt(0,14),rt(14,56),' ms',1,R);ad('VO₂max',pk(0,14,'vo2'),pk(21,70,'vo2'),'',0,x=>R(x*10)/10);ad('Ruhepuls',pk(0,7,'rhr'),pk(21,42,'rhr'),' bpm',1,R);{const f=radFtp();if(f.length)ad('FTP',f[f.length-1].v,f.length>1?f[f.length-2].v:null,' W',0,R)}return o}
 function renderCheck(){const l=S.fc[S.fc.length-1],T=FCT.find(t=>t[0]===fcS)||FCT[0],R=fcL(T[0]).slice().reverse(),A=fcAuto(),nx=l?l.d+28*864e5:0,due=!l||Date.now()>=nx,dl=(d,u)=>d==null?'':'<small class="'+(d>0?'d-up':d<0?'d-dn':'')+'">'+(d>0?'+':d<0?'−':'±')+fmt(Math.abs(Math.round(d*10)/10))+u+'</small>';
  $('#zbody').innerHTML='<div class="ft-g"><div class="ft-l">'+FCT.map(([k,n,,u])=>{const V=fcL(k),a=V[V.length-1],b=V[V.length-2];return'<button class="ft-i'+(k===T[0]?' on':'')+'" data-fcs="'+k+'" aria-pressed="'+(k===T[0])+'"><span>'+n+'</span>'+dl(a&&b?a[k]-b[k]:null,u==='s'?' s':'')+'<b>'+fcV(k,a&&a[k])+'</b></button>'}).join('')+(A.length?'<div class="ft-a">'+A.map(([n,v,d,u,low])=>'<div class="st"><b>'+String(v).replace('.',',')+'</b>'+n+(d==null||!d?'':' <small class="'+(d>0?'d-up':'d-dn')+'">'+(low?d>0?'−':'+':d>0?'+':'−')+fmt(Math.abs(Math.round(d*10)/10))+'</small>')+'</div>').join('')+'</div>':'')+'</div>'+
  '<div class="card ft-c"><div class="fig" id="fcfig"><canvas id="fccv" aria-label="Vorschau: '+T[1]+'"></canvas></div><div class="ft-x">'+(R.length>1?lineSVG(R.map(c=>({d:c.d,best:c[T[0]]}))):'<p class="small">'+T[5]+'</p>')+'<p class="small mute">'+(l?(due?'Letzter Check am '+dd(l.d)+', ein neuer ist fällig.':'Nächster Check ab '+dd(nx)+'.'):'Vier kurze Tests, etwa 8 Min. Am besten ausgeruht.')+'</p><button class="'+(due?'pri ':'')+'big" data-fcgo>▶ Check starten</button></div></div></div>';
@@ -2575,12 +2576,29 @@ document.addEventListener('click',ev=>{const q=s=>ev.target.closest(s);let b;
   if(b=q('[data-fcok],[data-fcx]')){clearInterval(FCR.tm);if(b.dataset.fcok!=null)FCR.v[FCT[FCR.i][0]]=FCR.n;FCR.i++;SFX.click();fcStep();return}if(q('[data-close]')){clearInterval(FCR.tm);FCR=null;wake(false)}}});
 document.addEventListener('change',ev=>{if(ev.target.id==='ntk'&&NT){const v=ev.target.value,td=dk(Date.now());if(/^\d{4}-\d\d-\d\d$/.test(v)&&v<=td){NT.k=v;ntUI()}}});
 
+/* ================= Indoor-Rad: eigener Bereich mit gemeinsamen Daten ================= */
+/* Nur in der installierten Fassung vorhanden, im Artefakt fehlt die Verbindung zum Trainer */
+const radUrl=()=>{const m=document.querySelector('meta[name="health-rad"]');return m?m.content:''};
+const radGet=()=>{try{return JSON.parse(localStorage.getItem('pixelrad.v1'))}catch(e){return null}};
+/* Health liefert Tagesform, Gewicht, Pulszonen und Empfehlung */
+function radShare(go){if(!radUrl())return;const fi=formInfo(),cr=cardioRec(),r=ringsToday(),kg=lastKg();
+ LS.set('pk_rad',{v:1,d:dk(Date.now()),at:Date.now(),f:{s:fi.sc,g:fi.g,t:fi.t,e:easy(fi)?1:0},kg:kg>0?Math.round(kg*10)/10:0,hr:S.tg.hrmax,hz:HZ.map(h=>hrAt(h[1])),slp:S.tg.sleep,rec:{k:cr.p,m:kMin(cr.p),w:cr.w.split('. ')[0].replace(/\.$/,'').replace(/^(Gehen, )?Joggen oder Rad, /,'').replace(/^./,c=>c.toUpperCase())},goal:S.tg.cardio,min:Math.round(r.raw.cmin),go:go||null})}
+function radGo(k,m){const u=radUrl();if(!u)return false;radShare(k?{k,m,at:Date.now()}:null);save();location.href=u;return true}
+const radOn=k=>!!radUrl()&&kSport(k)==='indoor';
+/* Sicherung: Level, Fahrten und Ausrüstung gehören dazu. Gesundheitswerte stehen schon in Health. */
+function radPack(){const P0=radGet();if(!P0||typeof P0!=='object')return null;const o=Object.assign({},P0,{vital:{}});for(const k in P0.vital||{}){const z=+(P0.vital[k]||{}).rz;if(z>0)o.vital[k]={rz:z}}return o}
+/* Beim Laden gewinnt der Stand mit mehr Fahrten, bei Gleichstand der neuere */
+function radPut(o){if(!o||typeof o!=='object'||!o.stats||!Array.isArray(o.hist))return;const P0=radGet(),a=[+(o.stats.rides)||0,+o.savedAt||0],b=P0&&P0.stats?[+(P0.stats.rides)||0,+P0.savedAt||0]:[-1,0];if(a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]&&(+o.xp||0)>(+P0.xp||0)))try{localStorage.setItem('pixelrad.v1',JSON.stringify(o))}catch(e){}}
+/* Einmalig: ein in der Rad-App eingestellter Maximalpuls ersetzt den Vorgabewert */
+function radInit(){const P0=radGet(),h=P0&&P0.set&&+P0.set.hr;if(!LS.get('pk_radhr')){if(h>=140&&h<=220&&h!==190&&S.tg.hrmax===188){S.tg.hrmax=Math.round(h);MEMO={};save()}if(P0)LS.set('pk_radhr',1)}radShare()}
+const radFtp=()=>{const P0=radGet();return P0&&Array.isArray(P0.ftpHist)?P0.ftpHist.filter(x=>x&&x.v>0):[]};
+
 /* ================= Kardio ================= */
-const SRC={pk:'Health',gh:'Google Health',hc:'Health Connect',csv:'CSV-Datei',tcx:'TCX-Datei',gpx:'GPX-Datei',pr:'Indoor Cycling'};
+const SRC={pk:'Health',gh:'Google Health',hc:'Health Connect',csv:'CSV-Datei',tcx:'TCX-Datei',gpx:'GPX-Datei',pr:'Indoor-Rad'};
 function renderKardio(){const v=$('#tab-kardio');if(!['train','over','ziele','list'].includes(sub.kardio))sub.kardio='train';v.innerHTML=subtabs('kardio',[['train','Training'],['over','Übersicht'],['ziele','Ziele'],['list','Protokoll']])+'<div class="tb" id="cbody"></div>';({train:renderKTrain,over:renderCOver,ziele:renderKZiele,list:renderCList})[sub.kardio]()}
 function renderCList(){const types=[...new Set(AC.map(a=>a.t))];if(cflt!=='all'&&!types.includes(cflt))cflt='all';const list=AC.filter(a=>cflt==='all'||a.t===cflt).sort((a,b)=>b.d-a.d);
  $('#cbody').innerHTML='<div class="row" style="flex-wrap:nowrap">'+chips('data-cf',cflt,[['all','Alle ('+AC.length+')'],...types.map(t=>[t,(CT[t]||CT.other)[0]])])+(VDIR.name?'<button data-dirre style="margin-left:auto;flex:none">Neu einlesen</button>':'<button data-vimp style="margin-left:auto;flex:none">Einlesen</button>')+'<button data-nt="open" style="flex:none">+ Nachtragen</button>'+'</div>'+
- (list.length?list.slice(0,250).map(a=>{const n=(CT[a.t]||CT.other)[0];const ex=a.z||a.s;return'<div class="prow'+(protO===a.id?' open':'')+'">'+cTag(a.t)+(ex?'<button class="pbt" data-co="'+esc(a.id)+'" aria-expanded="'+(protO===a.id)+'">':'<span class="sx">')+'<b>'+(a.src==='pk'&&a.n?esc(a.n)+' · ':'')+n+' · '+minTxt(a.min)+(a.km?' · '+fmt(Math.round(a.km*10)/10)+' km':'')+'</b><small>'+dd(a.d)+(a.src==='pr'?'':' '+hm(a.d))+(a.hm?' · '+Math.round(a.hm)+' hm':'')+(a.hr?' · Ø '+Math.round(a.hr)+' bpm':'')+' · '+(a.mn?'nachgetragen':SRC[a.src]||'Import')+(a.au?', automatisch erkannt':'')+'</small>'+(ex?'</button>':'</span>')+delB('data-cdel',a.id,n)+(protO===a.id&&ex?'<div class="pdet">'+(a.s?'<canvas class="hrc" id="prhr" aria-label="Pulsverlauf"></canvas>':'')+zoneHTML(a.z)+'</div>':'')+'</div>'}).join(''):'<div class="card">Noch keine Aktivitäten. Lies deine Uhr ein oder trag eine Einheit nach.</div>');const po=protO&&AC.find(a=>a.id===protO),ph=$('#prhr');if(po&&ph)requestAnimationFrame(()=>drawHR(ph,{s:po.s}))}
+ (list.length?list.slice(0,250).map(a=>{const n=(CT[a.t]||CT.other)[0];const ex=a.z||a.s;return'<div class="prow'+(protO===a.id?' open':'')+'">'+cTag(a.t)+(ex?'<button class="pbt" data-co="'+esc(a.id)+'" aria-expanded="'+(protO===a.id)+'">':'<span class="sx">')+'<b>'+(a.src==='pk'&&a.n?esc(a.n)+' · ':'')+n+' · '+minTxt(a.min)+(a.km?' · '+fmt(Math.round(a.km*10)/10)+' km':'')+'</b><small>'+dd(a.d)+(a.src==='pr'&&!a.tm?'':' '+hm(a.d))+(a.hm?' · '+Math.round(a.hm)+' hm':'')+(a.hr?' · Ø '+Math.round(a.hr)+' bpm':'')+(a.pw?' · Ø '+a.pw+' W':'')+' · '+(a.mn?'nachgetragen':a.src==='pr'&&a.n?esc(a.n.replace(/^(Pixelrad|Indoor[- ](Rad|Cycling))( · )?/,'')||'Rad-App'):SRC[a.src]||'Import')+(a.au?', automatisch erkannt':'')+'</small>'+(ex?'</button>':'</span>')+delB('data-cdel',a.id,n)+(protO===a.id&&ex?'<div class="pdet">'+(a.s?'<canvas class="hrc" id="prhr" aria-label="Pulsverlauf"></canvas>':'')+zoneHTML(a.z)+'</div>':'')+'</div>'}).join(''):'<div class="card">Noch keine Aktivitäten. Lies deine Uhr ein oder trag eine Einheit nach.</div>');const po=protO&&AC.find(a=>a.id===protO),ph=$('#prhr');if(po&&ph)requestAnimationFrame(()=>drawHR(ph,{s:po.s}))}
 
 /* ================= Fokus ================= */
 function renderFokus(){const v=$('#tab-fokus');if(!['ueben','reak','verlauf'].includes(sub.fokus))sub.fokus='ueben';v.innerHTML=subtabs('fokus',[['ueben','Üben'],['reak','Reaktion'],['verlauf','Protokoll']])+'<div class="tb" id="fbody"></div>';({ueben:renderFUeben,reak:renderReak,verlauf:renderFVerlauf})[sub.fokus]()}
@@ -2640,7 +2658,7 @@ function storeHTML(cl){if(cl)return'<p class="small" style="margin:0">In deinem 
 /* ================= Datei auf dem Gerät ================= */
 const FNAME='pixelkraft-daten.json',FS={t:0,err:'',q:Promise.resolve(),tm:null,busy:false,loaded:false};
 const fsText=()=>FS.err?FS.err:FS.t?'Zuletzt gespeichert um '+hm(FS.t)+' Uhr':'Wird beim nächsten Speichern geschrieben';
-const snap=()=>JSON.stringify({app:'pixelkraft',v:10,upd:Date.now(),S,F,H,C:AC,K:FK});
+const snap=()=>JSON.stringify({app:'pixelkraft',v:10,upd:Date.now(),S,F,H,C:AC,K:FK,...(radGet()?{rad:radPack()}:{})});
 const eatG2=l=>l.reduce((a,b)=>a+b,0);
 function fileSoon(){try{gdSoon()}catch(e){}if(!S||!S.file||!VDIR.handle||!FS.loaded||FS.busy)return;clearTimeout(FS.tm);FS.tm=setTimeout(fsWrite,1500)}
 function fsUI(){const e=$('#fst');if(e){e.textContent=fsText();e.style.color=FS.err?'var(--bad)':'var(--ok)'}}
@@ -2652,7 +2670,7 @@ async function fsStart(ask){if(!S.file||!VDIR.handle||FS.busy)return false;FS.bu
 const okF=f=>f&&f.id&&Array.isArray(f.sets),okC=a=>a&&a.id&&a.min>0&&a.d,okK=x=>x&&x.id&&x.s>0&&x.d;
 /* Pose für den Test auf einem Bein */
 EX.balance={n:'Einbeinstand',D:[],cam:[28,6],db:'',st:1,K:[PZ(ST,{lL:{T:[2,6.7,1]},lR:{el:64,k:84,af:8},arm:{az:72,el:44,e:14}}),PZ(ST,{root:[.6,92.6,0],lL:{T:[2,6.7,1]},lR:{el:60,k:82,af:8},arm:{az:74,el:50,e:12}})],tm:[1900,1900],hd:[200,200]};
-function mergeAll(o){const empty=!F.length&&!FK.length&&!AC.length&&!S.mob.length,R=norm(o.S),nw=empty||(R.upd||0)>(S.upd||0),A=nw?R:S,B=nw?S:R,cur=S.cur||A.cur;
+function mergeAll(o){radPut(o.rad);const empty=!F.length&&!FK.length&&!AC.length&&!S.mob.length,R=norm(o.S),nw=empty||(R.upd||0)>(S.upd||0),A=nw?R:S,B=nw?S:R,cur=S.cur||A.cur;
  DELK.forEach(k=>{B.del[k].forEach(x=>{if(!A.del[k].some(y=>y.id===x.id))A.del[k].push(x)})});for(const k in B.ach)A.ach[k]=Math.max(A.ach[k]||0,B.ach[k]);for(const k in B.best)if(!A.best[k])A.best[k]=B.best[k];for(const k in B.jr)if(!A.jr[k])A.jr[k]=B.jr[k];for(const k in B.ms)A.ms[k]=Object.assign({},B.ms[k],A.ms[k]);A.rf=mergeRf(A.rf,B.rf);A.fc=cleanFc([...new Map(B.fc.concat(A.fc).map(x=>[x.d,x])).values()]);for(const k in B.eat)if(!A.eat[k]||eatG2(B.eat[k])>eatG2(A.eat[k]))A.eat[k]=B.eat[k];A.rt=[...new Map(B.rt.concat(A.rt).map(x=>[x.d,x])).values()].sort((x,y)=>x.d-y.d).slice(-300);
  B.mob.forEach(m=>{if(!A.mob.some(x=>mobId(x)===mobId(m)))A.mob.push(m)});A.cur=cur;A.file=S.file;A.dirT=S.dirT;A.hcT=S.hcT;A.hcs=S.hcs;S=A;S.mob=S.mob.filter(m=>!isDel('m',{id:mobId(m)}));
  const un=(a,b,ok,k)=>{const ids=new Map();(b||[]).filter(ok).concat(a).forEach(x=>{const y=ids.get(x.id);if(!y||(x.ed||0)>=(y.ed||0))ids.set(x.id,x)});return[...ids.values()].filter(x=>!isDel(k,x)).sort((x,y)=>y.d-x.d)};
@@ -2661,7 +2679,7 @@ function mergeAll(o){const empty=!F.length&&!FK.length&&!AC.length&&!S.mob.lengt
 async function filePick(){try{const h=await window.showDirectoryPicker({mode:'readwrite',id:'pixelkraft'});VDIR.handle=h;VDIR.name=h.name;S.dirT=0;await vIdb('put',h);await fileOn()}catch(e){if(e&&e.name!=='AbortError'){FS.err='Dieser Ordner lässt sich nicht verwenden. Lege zum Beispiel „Dokumente/Health“ an und wähle ihn aus.';show(tab)}}}
 async function fileOn(){S.file=true;save();const ok=await fsStart(true);if(!ok&&!FS.t){S.file=false;save()}else{vReadDir(false)}show(tab);snack(ok?'Gespeichert in „'+VDIR.name+'“':FS.err||'Nicht gespeichert')}
 function bkSave(btn){LS.set('pk_bk',Date.now());if(window.claude){try{navigator.clipboard.writeText(snap()).then(()=>{btn.textContent='Kopiert'},()=>{btn.textContent='Nicht möglich'})}catch(e){btn.textContent='Nicht möglich'}return}const n='pixelkraft-backup-'+dk(Date.now())+'.json',data=snap();try{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);if(btn)btn.textContent='Gesichert in Downloads'}catch(e){if(btn)btn.textContent='Nicht möglich'}}
-async function bkLoad(file){try{const o=JSON.parse(await file.text());if(!o||!o.S||!Array.isArray(o.F))throw 0;S=Object.assign(norm(o.S),{file:S.file,dirT:S.dirT,hcT:S.hcT,hcs:S.hcs});F=o.F.filter(okF);H={};for(const k in o.H||{})if(/^\d{4}-\d\d-\d\d$/.test(k))H[k]=cleanV(o.H[k]);AC=(o.C||[]).filter(okC);FK=(o.K||[]).filter(okK);F.forEach(fixF);convLeg();MEMO={};save();saveF();saveH();saveC();saveK();if(db){pushProfile();F.forEach(pushFight);Object.keys(H).forEach(pushVital);AC.forEach(a=>pushList('cardio',a));FK.forEach(x=>pushList('focus',x))}migrate();show(tab);snack('Backup geladen')}catch(e){snack('Diese Datei ist kein Backup dieser App')}}
+async function bkLoad(file){try{const o=JSON.parse(await file.text());if(!o||!o.S||!Array.isArray(o.F))throw 0;radPut(o.rad);S=Object.assign(norm(o.S),{file:S.file,dirT:S.dirT,hcT:S.hcT,hcs:S.hcs});F=o.F.filter(okF);H={};for(const k in o.H||{})if(/^\d{4}-\d\d-\d\d$/.test(k))H[k]=cleanV(o.H[k]);AC=(o.C||[]).filter(okC);FK=(o.K||[]).filter(okK);F.forEach(fixF);convLeg();MEMO={};save();saveF();saveH();saveC();saveK();if(db){pushProfile();F.forEach(pushFight);Object.keys(H).forEach(pushVital);AC.forEach(a=>pushList('cardio',a));FK.forEach(x=>pushList('focus',x))}migrate();show(tab);snack('Backup geladen')}catch(e){snack('Diese Datei ist kein Backup dieser App')}}
 addEventListener('visibilitychange',()=>{if(document.hidden&&FS.tm)fsWrite()});
 
 /* ================= Vollbild wie in Pixelrad: Uhrzeit, Akku und Tastenleiste ausblenden ================= */
@@ -2687,7 +2705,7 @@ const hsShort=h=>{const n=Math.min(90,h.length);return n<2?h.map(x=>x[1]):Array.
 
 /* ================= Geführte Kardio-Einheiten mit Zonen-Vorgabe ================= */
 const KP={
- geh:{n:'Lockeres Gehen',d:'Ruhige Bewegung zur Erholung. Du kannst dich mühelos unterhalten.',m:[20,30,45,60],sp:'walk',mk:m=>[[m*60,1,'Locker']]},
+ geh:{n:'Locker bewegen',d:'Ruhige Bewegung zur Erholung. Du kannst dich mühelos unterhalten.',m:[20,30,45,60],sp:'walk',mk:m=>[[m*60,1,'Locker']]},
  z2:{n:'Grundlage',d:'Gleichmäßig in Zone 2. Du kannst noch in ganzen Sätzen sprechen.',m:[30,45,60,75,90],sp:'ride',mk:m=>[[300,1,'Aufwärmen'],[(m-10)*60,2,'Grundlage'],[300,1,'Ausklingen']]},
  tempo:{n:'Tempo 3×8',d:'Drei zügige Blöcke in Zone 3, dazwischen drei Minuten locker.',m:[45],sp:'run',mk:()=>[[600,1,'Aufwärmen'],[480,3,'Zügig'],[180,1,'Locker'],[480,3,'Zügig'],[180,1,'Locker'],[480,3,'Zügig'],[300,1,'Ausklingen']]},
  x44:{n:'Intervalle 4×4',d:'Vier harte Blöcke in Zone 4. Stärkster Reiz für die Ausdauer, nur gut erholt.',m:[40],sp:'run',mk:()=>[[600,1,'Aufwärmen'],[240,4,'Hart'],[180,1,'Locker'],[240,4,'Hart'],[180,1,'Locker'],[240,4,'Hart'],[180,1,'Locker'],[240,4,'Hart'],[300,1,'Ausklingen']]}
@@ -2697,15 +2715,15 @@ let kSel='';
 const kTar=z=>[hrAt(HZ[z-1][1]),hrAt(z<5?HZ[z][1]:1)];
 const kMin=k=>{const P0=KP[k],r=cardioRec(),x=S.kp.m[k];return P0.m.includes(x)?x:r.p===k&&P0.m.includes(r.pm)?r.pm:P0.m[0]};
 const kSport=k=>KSP.some(x=>x[0]===S.kp.sp[k])?S.kp.sp[k]:KP[k].sp;
-const prUrl=()=>/\.github\.io$/.test(location.hostname)?'../pixelrad/':'';
+const prUrl=radUrl;
 const kPat=k=>k==='tempo'?'3 × 8 Min. zügig, 3 Min. locker':k==='x44'?'4 × 4 Min. hart, 3 Min. locker':k==='geh'?'Zone 1':'Zone 2';
 function renderKTrain(){const rc=cardioRec(),k=KP[kSel]?kSel:rc.p,P0=KP[k],m=kMin(k),sp=kSport(k),r=ringsToday(),t=P0.mk(m).reduce((a,x)=>a+x[0],0)/60,u=prUrl(),mz=Math.max(...P0.mk(m).map(x=>x[1])),T=kTar(mz);
  $('#cbody').innerHTML='<div class="fok"><div class="card today col"><div class="fkt"><canvas id="cring2" aria-label="Kardio heute"></canvas><div><h2>'+P0.n+'</h2><p class="small">'+P0.d+'</p><p class="small zl">Ziel '+T[0]+'–'+T[1]+' bpm, '+Math.round(t)+' Min.</p></div></div>'+
  (P0.m.length>1?'<div class="fdr"><div class="tgl">'+P0.m.map(x=>'<button data-km="'+x+'" aria-pressed="'+(x===m)+'">'+x+'</button>').join('')+'</div></div>':'')+'<div class="kspo">'+chips('data-ksp',sp,KSP)+'</div><button class="pri big" data-kgo>▶ Starten</button></div>'+
  '<div class="fkl">'+Object.keys(KP).map(x=>'<button class="exr'+(x===k?' on':'')+'" data-ksel="'+x+'" aria-pressed="'+(x===k)+'"><span class="exm"><b>'+KP[x].n+'</b><small>'+kPat(x)+' · '+Math.round(KP[x].mk(kMin(x)).reduce((a,y)=>a+y[0],0)/60)+' Min.</small></span>'+(x===rc.p?'<span class="exg">Heute</span>':'')+'</button>').join('')+
- (u?'<a class="exr plink" href="'+u+'" target="_blank" rel="noopener"><span class="exm"><b>In Indoor Cycling fahren</b><small>Indoor-Fahrten kommen automatisch hierher zurück</small></span><span class="exg">↗</span></a>':'')+'</div></div>';
+ (u?'<button class="exr plink" data-rad><span class="exm"><b>Indoor-Rad</b><small>Welten, Duelle, Quests und FTP-Test</small></span><span class="exg">❯</span></button>':'')+'</div></div>';
  requestAnimationFrame(()=>drawHero($('#cring2'),'c',r.c,r.co))}
-function kStart(){const rc=cardioRec(),k=KP[kSel]?kSel:rc.p,m=kMin(k),sp=kSport(k),ph=KP[k].mk(m).map(x=>({s:x[0],z:x[1],l:x[2]}));
+function kStart(){const rc=cardioRec(),k=KP[kSel]?kSel:rc.p,m=kMin(k),sp=kSport(k);if(radOn(k)&&radGo(k,m))return;const ph=KP[k].mk(m).map(x=>({s:x[0],z:x[1],l:x[2]}));
  guideStart({kind:'kardio',tech:k,sp,name:KP[k].n,title:KP[k].n+' · '+(CT[sp]||CT.other)[0],ph,hs:[],kz:[0,0,0,0,0,0],lt:Date.now()});kUI();speak(KP[k].n+'. '+ph[0].l+', '+Math.round(ph[0].s/60)+' Minuten.')}
 function kUI(){const b=$('#ghr');if(b)b.hidden=!(G&&(G.kind==='kardio'||G.kind!=='mob'&&(HR.dev||S.hrn)));$('#guide').classList.toggle('kar',!!(G&&G.kind==='kardio'));$('#guide').classList.toggle('scn',!!(G&&G.kind==='scan'));hrUI()}
 const kSave=()=>{if(!G||G.kind!=='kardio')return;const s=gState();LS.set('pk_guide',{at:Date.now(),el:s.el,start:G.start,tech:G.tech,sp:G.sp,name:G.name,title:G.title,ph:G.ph,hs:G.hs,kz:G.kz,sk:G.sk||0})};
@@ -2734,7 +2752,7 @@ function lineSVG(rows){const v=rows.slice(0,24).reverse();if(v.length<2)return'<
 
 /* ================= Zurück in der App: neuer Tag, neue Pixelrad-Fahrten ================= */
 let lastDay='';
-function wakeUp(){if(document.hidden)return;const td=dk(Date.now()),nd=lastDay!==td;lastDay=td;let n=0;if(prAvail())n=syncPixelrad();if((nd||n)&&$('#title').hidden&&$('#sess').hidden&&$('#guide').hidden&&$('#modal').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){MEMO={};selUnit=null;show(tab);if(n){checkAch(false);updRanks(false);save();snack(pl(n,'neue Fahrt','neue Fahrten')+' aus Indoor Cycling übernommen')}}if(nd&&VDIR.handle)vReadDir(false)}
+function wakeUp(){if(document.hidden)return;const td=dk(Date.now()),nd=lastDay!==td;lastDay=td;let n=0;if(prAvail())n=syncPixelrad();if(nd)radShare();if((nd||n)&&$('#title').hidden&&$('#sess').hidden&&$('#guide').hidden&&$('#modal').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){MEMO={};selUnit=null;show(tab);if(n){checkAch(false);updRanks(false);save();snack(pl(n,'neue Fahrt','neue Fahrten')+' vom Indoor-Rad übernommen')}}if(nd&&VDIR.handle)vReadDir(false)}
 document.addEventListener('visibilitychange',wakeUp);
 
 /* ================= Navigation ================= */
@@ -2774,7 +2792,7 @@ document.addEventListener('click',ev=>{const s=ev.target.closest('[data-sub]');i
  if(b=q1('[data-ksel]')){kSel=b.dataset.ksel;renderKTrain();SFX.click();return}
  if(b=q1('[data-km]')){const k=KP[kSel]?kSel:cardioRec().p;S.kp.m[k]=+b.dataset.km;save();renderKTrain();SFX.click();return}
  if(b=q1('[data-ksp]')){const k=KP[kSel]?kSel:cardioRec().p;S.kp.sp[k]=b.dataset.ksp;save();renderKTrain();SFX.click();return}
- if(q1('[data-kgo]')){kStart();return}
+ if(q1('[data-kgo]')){kStart();return}if(q1('[data-rad]')){radGo();return}
  if(b=q1('[data-co]')){protO=protO===b.dataset.co?'':b.dataset.co;keepTop(renderCList);SFX.click();return}
  if(b=q1('[data-kg]')){kgV=clamp(Math.round((kgV+ +b.dataset.kg*.1)*10)/10,30,250);$('#kgv').textContent=fmt(kgV)+' kg';SFX.click();return}
  if(q1('[data-kgs]')){const k=dk(Date.now());H[k]=Object.assign({},H[k]||{},{kg:kgV,upd:Date.now()});saveH();pushVital(k);MEMO={};save();renderVital();snack(fmt(kgV)+' kg eingetragen');SFX.click();return}
@@ -2888,7 +2906,7 @@ function start(d){const h=location.hash.slice(1);tab=HASHTAB[h]||(d&&d.tab)||'st
  FIG.tr=makeFig($('#fcv'),()=>S.cur&&(S.cur.ex[S.cur.i]||{}).k,null,{fps:30,maxB:1000});FIG.tr.sideEl=$('#fside');
  FIG.rest=makeFig($('#rcv'),()=>S.cur&&(S.cur.ex[S.cur.i]||{}).k,null,{fps:30,maxB:900});
  if(!HASHTAB[h]&&!(d&&d.tab))$('#title').hidden=false;
- migrate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(prAvail())syncPixelrad();lastDay=dk(Date.now());
+ migrate();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(prAvail())syncPixelrad();lastDay=dk(Date.now());radInit();
  updRanks(true);checkAch(true);toastQ.length=0;show(tab);if(h==='hilfe'&&S.rf)sosOpen();kResume();if(S.cur&&d&&d.sess)openSess();requestAnimationFrame(loop);initDB();setTimeout(function gl0(){if(!glInit()&&!GL.failed)setTimeout(gl0,120)},60);
  applyKit();try{document.fonts&&document.fonts.ready.then(()=>{if(['start','kardio','fokus'].includes(tab)&&$('#sess').hidden&&$('#guide').hidden&&$('#sos').hidden&&$('#modal').hidden)show(tab)})}catch(e){}}
 /* Immer Querformat: steht der Bildschirm hochkant (z. B. im Browser-Tab), wird die ganze App gedreht */
