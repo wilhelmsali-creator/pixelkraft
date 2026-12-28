@@ -23,10 +23,9 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Rauchfrei: Rauchprotokoll und Vorbereitung vor dem Stopptag, Tagesimpulse, Soforthilfe bei Verlangen (Atmen, Bewegen, Muster merken, eigene Gründe, Kontaktperson), Erkennung der heiklen Tageszeit, Wenn-dann-Pläne, Tages-Check für den Entzug, Begleiter für Hilfsmittel, Belohnungen, Körper-Zeitleiste und Umgang mit Ausrutschern
 - Eiweiß-Tagesziel zum Antippen (Stärke › Körper)
 - Protokolle für Stärke, Kardio und Fokus; Einträge lassen sich einzeln löschen
-- Google Health direkt (Vital › Import): Die App meldet sich einmal mit einem eigenen Google-Zugang (persönlicher Modus) an und holt Schlaf, Ruhepuls, HRV, Schritte, Aktivzonen, Gewicht, Cardio-Fitness und Trainings samt Pulsverlauf bei jedem Start selbst über die Google Health API. Zugang und Anmeldung bleiben auf dem Gerät und stehen nicht in diesem Repo
-- Google Drive dauerhaft verbinden (Vital › Import): Ein eigenes Apps-Script im Google-Konto gibt der App den täglichen Health-Connect-Export und legt eine Sicherung ab, ohne Freigabefenster; dazu Google-Health-Export, Takeout, TCX und GPX aus Dateien oder Ordnern
+- Google Health direkt (Vital › Import), der einzige Import: Die App meldet sich einmal mit einem eigenen Google-Zugang (persönlicher Modus) an und gleicht Schlaf, Ruhepuls, HRV, Schritte, Aktivzonen, Gewicht, Cardio-Fitness und Trainings samt Pulsverlauf bei jedem Start still im Hintergrund über die Google Health API ab, ohne Freigabefenster und ohne Einblendung. Zugang und Anmeldung bleiben auf dem Gerät und stehen nicht in diesem Repo
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
-- Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Sicherung im eigenen Google Drive oder als Datei in einem Ordner
+- Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Datei in einem Ordner oder als Backup
 
 Schrift: Gabarito (SIL Open Font License 1.1), Symbole: eigener Satz
