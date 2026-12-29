@@ -11,7 +11,8 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Empfehlungen über alle Bereiche: die drei Punkte, die gerade am meisten bringen
 - Fitness-Check alle vier Wochen: Liegestütze, Unterarmstütz, Kniebeugen, Einbeinstand, dazu Reaktion, VO₂max und Ruhepuls
 - Einheiten ohne Handy nachtragen (Kardio, Kraft, Fokus, Mobility)
-- Design in Schwarz und Gelb; Stärke rot (Bizeps), Kardio grün (Herz), Fokus lila (Gehirn)
+- Design in Schwarz und Gelb, jeder Bereich in seiner Farbe: Stärke rot (Bizeps), Kardio grün (Herz), Fokus lila (Gehirn), Rauchfrei blau (Lunge)
+- Gelbe Hinweise zeigen Offenes an und führen über den Reiter bis zur Stelle, die gemeint ist
 - Schwerpunkte je Muskelgruppe (Erhalten, Aufbauen, Schwerpunkt) und Trainingstage wählbar, die App stellt daraus vier Einheiten zusammen; beim Schwerpunkt Oberkörper als Push/Pull mit einer Beinübung je Trainingstag
 - Mobility mit wählbaren Schwerpunkten (Hüfte, Schultern & Brust, Rücken, Beine, Nacken & Arme) und 23 einzeln einsehbaren Übungen
 - Verpasste Trainings bleiben offen, bis sie erledigt sind; der Plan rückt nach, auch nach längeren Pausen
@@ -23,6 +24,8 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Entlastungswoche nach sechs durchgehenden Trainingswochen, halbe Satzzahl bei schlechter Erholung oder hoher Belastung
 - Indoor-Rad (Ordner `rad/`, früher eigene App „Indoor Cycling“): Welten, Duelle, Quests und FTP-Test mit Smart Trainer. Health startet das empfohlene Training direkt mit Leistungsvorgabe und liefert Tagesform, Gewicht und Pulszonen; Fahrten landen mit Puls und Watt im Kardio-Protokoll, Level und Ausrüstung in der Sicherung
 - Kardio-Empfehlung nach dem tatsächlichen Verlauf: etwa einmal pro Woche hart, eine lange Einheit, der Rest locker; Verpasstes rückt nach
+- Kompass für die Seele (Fokus › Kompass): zehn Wege mit Wochenziel, von Ernährung und Natur über Kälte und Wärme bis Gelassenheit und Gemeinschaft, dazu Anleitungen (Waldbad, kalte Dusche, Freundlich mit dir); Themen angelehnt an das Buch „Kompass für die Seele“ von Bas Kast
+- Wohlbefinden alle zwei Wochen mit dem WHO-5-Fragebogen (© Weltgesundheitsorganisation, CC BY-NC-SA 3.0 IGO)
 - Tagebuch mit Auswertung, was Erholung und Stimmung hebt oder drückt (Eingetragenes sowie Training, Schritte und Schlaf), dazu ein guter Moment pro Tag
 - Rauchfrei: Rauchprotokoll und Vorbereitung vor dem Stopptag, Tagesimpulse, Soforthilfe bei Verlangen (Atmen, Bewegen, Muster merken, eigene Gründe, Kontaktperson), Erkennung der heiklen Tageszeit, Wenn-dann-Pläne, Tages-Check für den Entzug, Begleiter für Hilfsmittel, Belohnungen, Körper-Zeitleiste und Umgang mit Ausrutschern
 - Eiweiß-Tagesziel zum Antippen (Stärke › Körper)
