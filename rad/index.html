@@ -2703,8 +2703,8 @@ function vbar(label,txt,pct,ok){return `<div class="vrow"><span>${label}</span><
 let HX=null;
 const hRead=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 /* Einheiten aus Health als Leistungsvorgabe in Anteilen der FTP */
-const HWO={geh:['Locker rollen',m=>[[m*60,.5]]],z2:['Grundlage',m=>[[300,.5],[Math.max(10,m-10)*60,.65],[300,.5]]],tempo:['Tempo 3×8',()=>[[600,.55],[480,.85],[180,.5],[480,.85],[180,.5],[480,.85],[300,.5]]],x44:['Intervalle 4×4',()=>[[600,.55],[240,1.08],[180,.5],[240,1.08],[180,.5],[240,1.08],[180,.5],[240,1.08],[300,.5]]]};
-function hWo(k,m){const h=HWO[k];if(!h)return null;m=clamp(+m||30,10,180);const w={id:'hw',name:h[0],k,m,steps:h[1](m)};w.total=w.steps.reduce((a,s)=>a+s[0],0);const i=WO.findIndex(x=>x.id==='hw');if(i>=0)WO[i]=w;else WO.splice(1,0,w);return w}
+const HWO={geh:['Locker rollen',m=>[[m*60,.5]]],z2:['Grundlage',m=>[[300,.5],[Math.max(10,m-10)*60,.65],[300,.5]]],tempo:['Tempo 3×8',()=>[[600,.55],[480,.85],[180,.5],[480,.85],[180,.5],[480,.85],[300,.5]]],x44:['Intervalle 4×4',m=>m<=25?[[540,.55],[240,1.08],[420,.5]]:[[600,.55],[240,1.08],[180,.5],[240,1.08],[180,.5],[240,1.08],[180,.5],[240,1.08],[300,.5]]]};
+function hWo(k,m){const h=HWO[k];if(!h)return null;m=clamp(+m||30,10,180);const w={id:'hw',name:k==='x44'&&m<=25?'Intervall 1×4':h[0],k,m,steps:h[1](m)};w.total=w.steps.reduce((a,s)=>a+s[0],0);const i=WO.findIndex(x=>x.id==='hw');if(i>=0)WO[i]=w;else WO.splice(1,0,w);return w}
 function woOpts(){$('wsel').innerHTML=WO.map(w=>`<option value="${w.id}">${w.id==='hw'?'Empfohlen: ':''}${esc(w.name)}${w.total?` · ${Math.round(w.total/60)} min`:''}</option>`).join('');if(!WO.some(w=>w.id===P.wo))P.wo='free';$('wsel').value=P.wo}
 /* Health liefert die Werte, die Rad-App liest sie nur. Der Zeitstempel bleibt unberührt, damit nichts Altes zurückfließt. */
 function hSync(){HX=hRead('pk_rad');const H=hRead('pk_vital');let ch=0;

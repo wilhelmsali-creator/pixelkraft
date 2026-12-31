@@ -7,6 +7,8 @@ App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelm
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 
 - Dein Tag: alle Bereiche in einer Reihenfolge nach Tageszeit und Tagesform, der nächste Schritt startet mit einem Tippen
+- Zeitbudget in „Dein Tag“ (15, 30, 45, 60 Minuten): die App verteilt Kraft, Kardio und Fokus passend und kürzt, was nötig ist
+- Morgens ein Tipp für das Gefühl, abends der Abend-Check mit gutem Moment, Tagebuch und Kompass auf einer Seite
 - Tagesansicht für jeden Tag (Wochenstreifen, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
 - Empfehlungen über alle Bereiche: die drei Punkte, die gerade am meisten bringen
 - Fitness-Check alle vier Wochen: Liegestütze, Unterarmstütz, Kniebeugen, Einbeinstand, dazu Reaktion, VO₂max und Ruhepuls
@@ -17,10 +19,13 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Mobility mit wählbaren Schwerpunkten (Hüfte, Schultern & Brust, Rücken, Beine, Nacken & Arme) und 23 einzeln einsehbaren Übungen
 - Verpasste Trainings bleiben offen, bis sie erledigt sind; der Plan rückt nach, auch nach längeren Pausen
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
+- Kompakt-Training („Kurz“): je Übung ein Satz bis fast ans Limit und Mini-Sätze mit 20 Sekunden Pause, etwa 20 statt 40 Minuten
+- Rumpfübungen laufen in den Pausen anderer Übungen (abschaltbar), Pausen je Übung passen sich dem Abfall der Wiederholungen an, die geschätzte Dauer dem eigenen Tempo
+- Sätze auf Wunsch über einen Hinweis bestätigen, den Android auch auf der Uhr zeigt (Profil)
 - Muskeln im Erhalt bekommen mehr Gewicht, sobald viel Reserve bleibt; Eigengewichtsübungen nennen nach zweimal erreichtem Ziel die nächste Stufe
 - Protokoll je Übung: alle Übungen mit Verlauf und Entwicklung in einer Liste, daneben Maximum, nächstes Gewicht und alle Sätze
 - Bewertung je Muskelgruppe aus Umfang, Kontinuität und Leistung
-- Geführte Kardio-Einheiten (Gehen, Zone 2, Tempo, Intervalle 4×4) mit Live-Puls, Zonenvorgabe und Auswertung
+- Geführte Kardio-Einheiten (Gehen, Zone 2, Tempo, Intervalle 4×4 und 1×4) mit Live-Puls, Zonenvorgabe und Auswertung
 - Entlastungswoche nach sechs durchgehenden Trainingswochen, halbe Satzzahl bei schlechter Erholung oder hoher Belastung
 - Indoor-Rad (Ordner `rad/`, früher eigene App „Indoor Cycling“): Welten, Duelle, Quests und FTP-Test mit Smart Trainer. Health startet das empfohlene Training direkt mit Leistungsvorgabe und liefert Tagesform, Gewicht und Pulszonen; Fahrten landen mit Puls und Watt im Kardio-Protokoll, Level und Ausrüstung in der Sicherung
 - Kardio-Empfehlung nach dem tatsächlichen Verlauf: etwa einmal pro Woche hart, eine lange Einheit, der Rest locker; Verpasstes rückt nach
