@@ -8,6 +8,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 
 - Dein Tag: alle Bereiche in einer Reihenfolge nach Tageszeit und Tagesform, der nächste Schritt startet mit einem Tippen
 - Zeitbudget in „Dein Tag“ (15, 30, 45, 60 Minuten): die App verteilt Kraft, Kardio und Fokus passend und kürzt, was nötig ist
+- Zeitbudget auf Wunsch für jeden Wochentag gemerkt; feste Zeiten für Training, Fokus, Abend-Check und Schlaf als Serientermin in Google Kalender
 - Morgens ein Tipp für das Gefühl, abends der Abend-Check mit gutem Moment, Tagebuch und Kompass auf einer Seite
 - Tagesansicht für jeden Tag (Wochenstreifen, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
 - Empfehlungen über alle Bereiche: die drei Punkte, die gerade am meisten bringen
@@ -39,6 +40,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Schlafseite mit Schlafnote, Phasen im Verlauf der Nacht und Nachtwerten (Ruhepuls, HRV, Atemfrequenz, Blutsauerstoff, Hauttemperatur) im eigenen Normalbereich; sind mindestens zwei zugleich auffällig, rät die App zur Pause. Verlauf aller Werte über 14 Tage, 3 Monate oder ein Jahr
 - Wettkampf unter Kardio › Ziele: Aus Datum, Strecke und Höhenmetern entsteht ein Aufbau in Wochen mit Leistungskilometern, Entlastungswochen, ruhigem Ausklang und passender langer Einheit. Pulszonen rechnen mit dem gemessenen Ruhepuls; höher gemessener Maximalpuls lässt sich übernehmen
 - Rückblick über 30 Tage oder das ganze Jahr, Hintergrundklänge (Regen, Meer, Rauschen, Klangfläche) für Atmung und Meditation
+- Jahresziele aus dem eigenen Trainingsplan mit Stand zum heutigen Tag; Serien zählen erreichte Wochenziele
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
 - Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Datei in einem Ordner oder als Backup
