@@ -1,6 +1,6 @@
 # Health
 
-Gesundheit nicht nur messen, sondern aktiv gestalten: ein adaptives persönliches Gesundheitssystem aus Stärke, Kardio, Fokus, Rauchfrei und Vital. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
+Gesundheit nicht nur messen, sondern aktiv gestalten: ein adaptives persönliches Gesundheitssystem aus Stärke, Kardio, Fokus, Rauchfrei und Vital. Eine hellgraue anatomische 3D-Figur mit 45 einzelnen Muskelköpfen und Faserverlauf zeigt jede Übung vor; die Stärke der Rotfärbung zeigt den Reiz je Muskel.
 
 App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
@@ -35,7 +35,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Freies Training nach Muskelgruppen und Minuten; jede Einheit auch ohne Hanteln
 - Kurze Pausen für den Arbeitstag: vier angeleitete Runden im Stehen
 - Beschwerden an Schulter, Ellbogen, Handgelenk, unterem Rücken oder Knie: Übungen, die die Stelle belasten, pausieren; danach leichterer Einstieg
-- Rumpfübungen laufen in den Pausen anderer Übungen (abschaltbar), Pausen je Übung passen sich dem Abfall der Wiederholungen an, die geschätzte Dauer dem eigenen Tempo
+- Übungen laufen Satz für Satz der Reihe nach (Rumpfübungen in den Pausen nur auf Wunsch, Profil); Pausen je Übung passen sich dem Abfall der Wiederholungen an, die geschätzte Dauer dem eigenen Tempo
 - Sätze auf Wunsch über einen Hinweis bestätigen, den Android auch auf der Uhr zeigt (Profil)
 - Muskeln im Erhalt bekommen mehr Gewicht, sobald viel Reserve bleibt; Eigengewichtsübungen nennen nach zweimal erreichtem Ziel die nächste Stufe
 - Protokoll je Übung: alle Übungen mit Verlauf und Entwicklung in einer Liste, daneben Maximum, nächstes Gewicht und alle Sätze
@@ -57,7 +57,8 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Jahresziele aus dem eigenen Trainingsplan mit Stand zum heutigen Tag; Serien zählen erreichte Wochenziele
 - Zwölf Challenges, die sich aus vorhandenen Daten selbst zählen
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
-- Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
+- Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training); in der Satzpause grün, sobald der Puls für den nächsten Satz bereit ist, sonst rot
+- Halteübungen mit zwei Seiten: Seitenwechsel selbst bestätigen, danach 5 Sekunden zum Einnehmen der Position; gewertet wird die schwächere Seite
 - Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Datei in einem Ordner oder als Backup
 
 Schrift: Gabarito (SIL Open Font License 1.1), Symbole: eigener Satz
