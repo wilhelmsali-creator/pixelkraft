@@ -1,6 +1,6 @@
 # Health
 
-Gesundheit nicht nur messen, sondern aktiv gestalten: ein adaptives persönliches Gesundheitssystem aus Stärke, Kardio, Fokus, Rauchfrei und Vital. Eine hellgraue anatomische 3D-Figur mit 45 einzelnen Muskelköpfen und Faserverlauf zeigt jede Übung vor; die Stärke der Rotfärbung zeigt den Reiz je Muskel.
+Gesundheit nicht nur messen, sondern aktiv gestalten: ein adaptives persönliches Gesundheitssystem aus Stärke, Kardio, Fokus, Rauchfrei und Vital. Eine hellgraue anatomische 3D-Figur mit 45 einzelnen Muskelköpfen, Faserverlauf sowie Händen und Füßen mit Sehnen und Gelenken zeigt jede Übung vor; die Stärke der Rotfärbung zeigt den Reiz je Muskel.
 
 App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
@@ -21,7 +21,8 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Eigene Gewohnheiten mit festem Auslöser, Wochenziel und Festigkeit
 - Zeitbudget auf Wunsch für jeden Wochentag gemerkt; feste Zeiten für Training, Fokus, Abend-Check und Schlaf als Serientermin in Google Kalender
 - Morgens ein Tipp für das Gefühl, abends der Abend-Check mit gutem Moment, Tagebuch und Kompass auf einer Seite
-- Tagesansicht für jeden Tag (Wochenstreifen, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
+- 64 Bewegungen gegen ein Gelenk- und Bodenmodell geprüft: gerade Körperlinie im Stütz, Füße rollen über die Ballen ab, Hände drehen mit dem Griff, Ausfallschritt und Kreuzheben in Etappen
+- Tagesansicht für jeden Tag (Dein Tag, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
 - Empfehlungen über alle Bereiche: die drei Punkte, die gerade am meisten bringen
 - Fitness-Check alle vier Wochen: Liegestütze, Unterarmstütz, Kniebeugen, Einbeinstand, dazu Reaktion, VO₂max und Ruhepuls
 - Einheiten ohne Handy nachtragen (Kardio, Kraft, Fokus, Mobility)
