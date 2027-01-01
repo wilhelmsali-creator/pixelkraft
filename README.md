@@ -8,6 +8,9 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 
 - Dein Tag: alle Bereiche in einer Reihenfolge nach Tageszeit und Tagesform, der nächste Schritt startet mit einem Tippen
 - Zeitbudget in „Dein Tag“ (15, 30, 45, 60 Minuten): die App verteilt Kraft, Kardio und Fokus passend und kürzt, was nötig ist
+- Plus-Knopf auf jeder Seite: eintragen (Eiweiß, Gewicht, Schlaf, Training …) oder jede Funktion per Suche finden
+- Zurück-Taste schließt Fenster, lässt ein laufendes Training weiterlaufen und führt zur Startseite; Wischen wechselt den Reiter
+- Eigene Gewohnheiten mit festem Auslöser, Wochenziel und Festigkeit
 - Zeitbudget auf Wunsch für jeden Wochentag gemerkt; feste Zeiten für Training, Fokus, Abend-Check und Schlaf als Serientermin in Google Kalender
 - Morgens ein Tipp für das Gefühl, abends der Abend-Check mit gutem Moment, Tagebuch und Kompass auf einer Seite
 - Tagesansicht für jeden Tag (Wochenstreifen, Trainingsplan, 12-Wochen-Übersicht) mit Training, Kardio, Fokus, Schlaf, Eiweiß und Rauchfrei
@@ -21,6 +24,8 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Verpasste Trainings bleiben offen, bis sie erledigt sind; der Plan rückt nach, auch nach längeren Pausen
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
 - Kompakt-Training („Kurz“): je Übung ein Satz bis fast ans Limit und Mini-Sätze mit 20 Sekunden Pause, etwa 20 statt 40 Minuten
+- Freies Training nach Muskelgruppen und Minuten; jede Einheit auch ohne Hanteln
+- Kurze Pausen für den Arbeitstag: vier angeleitete Runden im Stehen
 - Beschwerden an Schulter, Ellbogen, Handgelenk, unterem Rücken oder Knie: Übungen, die die Stelle belasten, pausieren; danach leichterer Einstieg
 - Rumpfübungen laufen in den Pausen anderer Übungen (abschaltbar), Pausen je Übung passen sich dem Abfall der Wiederholungen an, die geschätzte Dauer dem eigenen Tempo
 - Sätze auf Wunsch über einen Hinweis bestätigen, den Android auch auf der Uhr zeigt (Profil)
@@ -42,6 +47,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Wettkampf unter Kardio › Ziele: Aus Datum, Strecke und Höhenmetern entsteht ein Aufbau in Wochen mit Leistungskilometern, Entlastungswochen, ruhigem Ausklang und passender langer Einheit. Pulszonen rechnen mit dem gemessenen Ruhepuls; höher gemessener Maximalpuls lässt sich übernehmen
 - Rückblick über 30 Tage oder das ganze Jahr, Hintergrundklänge (Regen, Meer, Rauschen, Klangfläche) für Atmung und Meditation
 - Jahresziele aus dem eigenen Trainingsplan mit Stand zum heutigen Tag; Serien zählen erreichte Wochenziele
+- Zwölf Challenges, die sich aus vorhandenen Daten selbst zählen
 - Zielzeiten im Laufen mit Trainingstempo, Reaktionstest, Körpermaße, Rückblick über 30 Tage
 - Live-Puls der Pixel Watch über Bluetooth (Knopf „Uhr“ im Training)
 - Daten liegen auf dem Gerät, auf Wunsch zusätzlich als Datei in einem Ordner oder als Backup
