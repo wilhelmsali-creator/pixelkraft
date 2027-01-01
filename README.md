@@ -21,6 +21,7 @@ Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen
 - Verpasste Trainings bleiben offen, bis sie erledigt sind; der Plan rückt nach, auch nach längeren Pausen
 - Gewichte in kg pro Hantel, Zielgewichte steigen im Hintergrund um 1,25 kg (doppelte Progression)
 - Kompakt-Training („Kurz“): je Übung ein Satz bis fast ans Limit und Mini-Sätze mit 20 Sekunden Pause, etwa 20 statt 40 Minuten
+- Beschwerden an Schulter, Ellbogen, Handgelenk, unterem Rücken oder Knie: Übungen, die die Stelle belasten, pausieren; danach leichterer Einstieg
 - Rumpfübungen laufen in den Pausen anderer Übungen (abschaltbar), Pausen je Übung passen sich dem Abfall der Wiederholungen an, die geschätzte Dauer dem eigenen Tempo
 - Sätze auf Wunsch über einen Hinweis bestätigen, den Android auch auf der Uhr zeigt (Profil)
 - Muskeln im Erhalt bekommen mehr Gewicht, sobald viel Reserve bleibt; Eigengewichtsübungen nennen nach zweimal erreichtem Ziel die nächste Stufe
