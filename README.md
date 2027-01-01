@@ -1,12 +1,20 @@
 # Health
 
-Gesundheits- und Trainings-App: Stärke, Kardio, Fokus und Rauchfrei. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
+Gesundheit nicht nur messen, sondern aktiv gestalten: ein adaptives persönliches Gesundheitssystem aus Stärke, Kardio, Fokus, Rauchfrei und Vital. Ein 3D-Sportler zeigt jede Übung vor, die trainierten Muskeln leuchten rot.
 
 App öffnen (Adresse noch vom früheren Namen „Pixelkraft“): https://wilhelmsali-creator.github.io/pixelkraft/
 
 Auf Android in Chrome öffnen und über das Menü „App installieren“ wählen. Die App läuft im Querformat und im Vollbild.
 
 - Dein Tag: alle Bereiche in einer Reihenfolge nach Tageszeit und Tagesform, der nächste Schritt startet mit einem Tippen
+- Eine gemeinsame Entscheidung für den Tag: Schlaf, Nachtwerte, Belastung, Gefühl, Stress, Entzug, Beschwerden und Zeit zählen zusammen. Wenig Schlaf bei hoher Belastung ergibt konkrete Alternativen (Mobility und Gehen, gekürzt, wie geplant)
+- „?“ an jeder Empfehlung: Gründe mit Herkunft (gemessen, berechnet, eingetragen) und die Folge daraus
+- Tagesform für Körper und Kopf, morgens ein Impuls passend zur Lage
+- Gemeinsame Historie aller Werte auf einer Zeitachse (Vital › Verlauf › Gemeinsam) und „Zusammenhänge“: was mit Erholung, Schlaf und Stimmung zusammenhängt, nur bei klarem Abstand vom Zufall
+- Wochenziele und 12-Wochen-Übersicht in fünf gleich gewichteten Bereichen, auch Schlaf, Erholung, Rauchfreiheit und Wohlbefinden zählen
+- Messwert, Berechnung und Diagnose klar getrennt; keine medizinische Bewertung
+- Werte (Gewicht, Schlaf, Ruhepuls, HRV, Schritte) für jeden Tag nachtragen, Kardio-Protokoll mit Auswertung je Sportart
+- Profil: Ansagen kurz oder ausführlich, Tempo, Vibration, Zurück-Taste, automatische Sicherungen auf dem Gerät, Prüfstatus der Verbindungen
 - Zeitbudget in „Dein Tag“ (15, 30, 45, 60 Minuten): die App verteilt Kraft, Kardio und Fokus passend und kürzt, was nötig ist
 - Plus-Knopf auf jeder Seite: eintragen (Eiweiß, Gewicht, Schlaf, Training …) oder jede Funktion per Suche finden
 - Zurück-Taste schließt Fenster, lässt ein laufendes Training weiterlaufen und führt zur Startseite; Wischen wechselt den Reiter

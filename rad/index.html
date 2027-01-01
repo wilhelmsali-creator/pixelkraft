@@ -2136,8 +2136,9 @@ function bleErr(e,st){if(e&&e.name==='NotFoundError'){$(st).textContent='Suche a
  if(e&&(e.name==='SecurityError'||/permission|policy|allowed/i.test(m)))bleBanner('Bluetooth wurde von der umgebenden Ansicht blockiert (Berechtigungsrichtlinie). Öffne Health direkt in Chrome, dann klappt die Kopplung. Bis dahin läuft der Simulator.');
  $(st).textContent='Fehler: '+m}
 const cpWrite=arr=>{if(!cpChar)return Promise.resolve();const buf=new Uint8Array(arr);wq=wq.then(()=>cpChar.writeValueWithResponse?cpChar.writeValueWithResponse(buf):cpChar.writeValue(buf)).catch(()=>{});return wq};
-function parseIBD(dv){try{const f=dv.getUint16(0,true);let o=2;if(!(f&1))o+=2;if(f&2)o+=2;if(f&4){live.cad=dv.getUint16(o,true)/2;live.cT=now();o+=2}if(f&8)o+=2;if(f&16)o+=3;if(f&32)o+=2;if(f&64){live.p=dv.getInt16(o,true);live.pT=now();o+=2}if(f&128)o+=2;if(f&256)o+=5;if(f&512){const h=dv.getUint8(o);if(h>0&&!live.hrDev){live.hr=h;live.hT=now()}o+=1}}catch(e){}}
-function parseCPM(dv){try{const f=dv.getUint16(0,true);let o=2;live.p=dv.getInt16(o,true);live.pT=now();o+=2;if(f&1)o+=1;if(f&4)o+=2;if(f&16)o+=6;if(f&32)crank('pm',dv.getUint16(o,true),dv.getUint16(o+2,true))}catch(e){}}
+let trT=0;function trOk(){if(now()-trT<6e5&&trT)return;trT=now();try{const o=JSON.parse(localStorage.getItem('pk_ger'))||{};o.tr={t:Date.now(),n:''};localStorage.setItem('pk_ger',JSON.stringify(o))}catch(e){}}
+function parseIBD(dv){try{const f=dv.getUint16(0,true);let o=2;if(!(f&1))o+=2;if(f&2)o+=2;if(f&4){live.cad=dv.getUint16(o,true)/2;live.cT=now();o+=2}if(f&8)o+=2;if(f&16)o+=3;if(f&32)o+=2;if(f&64){live.p=dv.getInt16(o,true);live.pT=now();trOk();o+=2}if(f&128)o+=2;if(f&256)o+=5;if(f&512){const h=dv.getUint8(o);if(h>0&&!live.hrDev){live.hr=h;live.hT=now()}o+=1}}catch(e){}}
+function parseCPM(dv){try{const f=dv.getUint16(0,true);let o=2;live.p=dv.getInt16(o,true);live.pT=now();trOk();o+=2;if(f&1)o+=1;if(f&4)o+=2;if(f&16)o+=6;if(f&32)crank('pm',dv.getUint16(o,true),dv.getUint16(o+2,true))}catch(e){}}
 async function connectTrainer(){if(!bleAvail())return;try{
  const d=await navigator.bluetooth.requestDevice({filters:[{services:[0x1826]},{services:[0x1818]}],optionalServices:[0x1826,0x1818,0x1816]});
  $('stT').textContent='Verbinde mit '+(d.name||'Trainer')+' …';
